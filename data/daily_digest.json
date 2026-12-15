@@ -1,31 +1,100 @@
 {
-  "date": "2026-11-12",
+  "date": "2026-12-15",
   "selectionCriteria": "① 내일도 영향이 남는 이슈 ② 과도한 감정 소모 제외 ③ 어제와 중복되는 뉴스 제외",
   "editorNote": "이 뉴스는 클릭 수가 아니라 오늘 이후에도 남는 정보만 기준으로 편집했습니다.",
   "question": "정보를 덜 보는 것이 오히려 더 똑똑한 소비일까?",
-  "lastUpdatedAt": "2026-11-12T12:17:18.424124+09:00",
+  "lastUpdatedAt": "2026-12-15T10:30:20.533092+09:00",
   "items": [
     {
-      "id": "2026-11-12_1",
-      "date": "2026-11-12",
+      "id": "2026-12-15_1",
+      "date": "2026-12-15",
       "category": "산업",
-      "title": "젠슨 황 사태 이후 美, 반도체 수출규제 속도전…파장은?",
+      "title": "미중 정상회담 앞두고 중국, 미국의 양자컴퓨팅 및 첨단 반도체 수출통제에 반발",
       "summary": [
-        "젠슨 황 사태 이후 美, 반도체 수출규제 속도전…파장은?",
-        "[글로벌 뉴스픽]"
+        "미국이 양자 컴퓨팅과 첨단 반도체 관련 기술을 수출 허가 대상으로 지정했습니다.",
+        "중국 상무부는 시장 질서를 파괴하는 조치라며 필요한 대응을 취하겠다고 밝혔습니다."
       ],
-      "whyImportant": "기사 본문을 바탕으로 한 중요성 설명이 충분히 제공되지 않았습니다.",
-      "importanceRationale": "근거: 기사 텍스트에서 명확한 수치나 범위 근거를 찾지 못했습니다.",
-      "impactSignals": [],
-      "dedupeKey": "글로벌-반도체-사태-속도전-수출규제-이후-젠슨-파장",
-      "clusterKey": "젠슨/사태/이후",
+      "whyImportant": "미국과 중국의 첨단 기술 수출 통제 갈등이 양자 컴퓨팅 및 반도체 공급망 전반으로 확대되고 있습니다.",
+      "importanceRationale": "근거: 미국 상무부가 11일 양자 컴퓨팅 및 첨단 반도체 품목의 수출 통제를 공식 지정함에 따라 국가 간 공급망 영향이 가시화되었습니다.",
+      "impactSignals": [
+        {
+          "label": "policy",
+          "evidence": "그러면서 대변인은 \"중국은 미국의 새로운 규정의 영향을 심도 있게 평가할 것이고, 동시에 미국이 잘못된 처사를 바로잡을 것을 촉구한다\"며 \"필요한 조치를 취해 자기 정당한 권익을 굳게 수호할 것\"이라고 덧붙였다."
+        }
+      ],
+      "dedupeKey": "미국-미중-수출통제-앞두고-양자컴퓨팅-정상회담-중국-첨단",
+      "clusterKey": "미중_제재/앞두고/관세",
       "matchedTo": null,
-      "sourceName": "SBS",
-      "sourceUrl": "https://biz.sbs.co.kr/channel.html",
-      "publishedAt": "2026-11-11T21:00:00+00:00",
+      "sourceName": "연합",
+      "sourceUrl": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1454057",
+      "publishedAt": "2026-12-14T14:13:23+00:00",
       "readTimeSec": 10,
       "status": "kept",
-      "importance": 1,
+      "importance": 4,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-15_2",
+      "date": "2026-12-15",
+      "category": "에너지",
+      "title": "텍사스 데이터센터, 전력 수요 3배 증가 및 아스틴 크기 토지 차지 전망",
+      "summary": [
+        "텍사스 전력망 감사 결과 데이터센터 신청 수요가 2032년까지 184GW에 달하는 것으로 집계되었습니다.",
+        "실제 건축 불확실성이 크지만 향후 전력 가격 상승과 건설 비용 인상 압력이 예상됩니다."
+      ],
+      "whyImportant": "데이터센터의 폭발적인 전력 신청 급증이 전력망 과부하, 전력 요금 인상, 타 산업 건설 비용 상승 등 장기적인 인프라 및 경제적 여파를 초래할 수 있습니다.",
+      "importanceRationale": "근거: 2032년까지 184GW 전력 수요 및 4조 달러 규모의 설비 투자 계획 등 구체적 수치와 영향을 명시하고 있습니다.",
+      "impactSignals": [
+        {
+          "label": "market-demand",
+          "evidence": "The planned data centers expect total peak demand of 184 gigawatts by 2032, according to an audit conducted by the Electric Reliability Council of Texas and the state Public Utility Commission."
+        },
+        {
+          "label": "capex",
+          "evidence": "The data centers are planning about $4 trillion of capital investment in Texas."
+        }
+      ],
+      "dedupeKey": "3배-데이터센터-수요-아스틴-전력-증가-크기-텍사스",
+      "clusterKey": "에너지/텍사스",
+      "matchedTo": null,
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/14/texas-ai-articial-intelligence-data-center-electric-grid-demand.html",
+      "publishedAt": "2026-12-14T18:41:25+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 4,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-15_3",
+      "date": "2026-12-15",
+      "category": "정책",
+      "title": "민주당, 온라인 입당 원칙화 및 이중당적 방지 정당법 개정 추진",
+      "summary": [
+        "더불어민주당은 비자발적 입당을 막기 위해 본인 확인 절차를 강화하는 당규 개정을 완료했습니다.",
+        "사망자 당적 보유 및 이중 당적 방지를 위해 정당법 개정도 국회 차원에서 추진할 계획입니다."
+      ],
+      "whyImportant": "정당 입당 절차 강화와 정당법 개정 추진은 향후 당원 관리 시스템과 정당 운영 체계의 법적·제도적 투명성을 높이는 데 기여합니다.",
+      "importanceRationale": "근거: 연락처나 거주지가 불명확한 당원 40만 명에 대해 1월부터 당원 정비 작업을 실시하고 정당법 개정을 추진합니다.",
+      "impactSignals": [
+        {
+          "label": "policy",
+          "evidence": "사망자의 당적 보유와 이중 당적 문제를 해결하기 위해 국회 행정안전위원회 차원의 정당법 개정도 추진한다."
+        }
+      ],
+      "dedupeKey": "개정-민주당-방지-온라인-원칙화-이중당적-입당-정당법",
+      "clusterKey": "민주당/온라인/입당",
+      "matchedTo": null,
+      "sourceName": "연합",
+      "sourceUrl": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1453929",
+      "publishedAt": "2026-12-14T06:50:26+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 3,
       "qualityLabel": "ok",
       "qualityReason": "정보성 기사",
       "isBriefing": false

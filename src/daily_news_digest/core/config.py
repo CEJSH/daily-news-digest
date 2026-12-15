@@ -123,6 +123,9 @@ QUESTION_OF_THE_DAY = "정보를 덜 보는 것이 오히려 더 똑똑한 소�
 
 TOP_LIMIT = 20
 MIN_TOP_ITEMS = int(os.getenv("MIN_TOP_ITEMS", "5"))
+# MIN_TOP_ITEMS 미만이어도 이 개수 이상의 "정상" 기사가 있으면 발행한다(후보가 부족한 날 대비).
+# 이보다 적으면 기존 호를 유지하고 실패로 종료한다.
+MIN_PUBLISH_ITEMS = int(os.getenv("MIN_PUBLISH_ITEMS", "3"))
 MIN_SCORE = 0.0
 MAX_ENTRIES_PER_FEED = 150
 TITLE_DEDUPE_JACCARD = float(os.getenv("TITLE_DEDUPE_JACCARD", "0.55"))
@@ -175,7 +178,9 @@ def _resolve_limit(
 # 환경변수 기반 설정
 # ==========================================
 
-AI_IMPORTANCE_ENABLED = os.getenv("AI_IMPORTANCE_ENABLED", "1") == "1"
+# 파이프라인 앞단 AI(후보 전체 중요도 평가·임베딩 중복 제거)는 비용 때문에 기본 비활성.
+# 요약은 발행 단계(export)에서 최종 후보에만 수행한다. 필요 시 환경변수로 켠다.
+AI_IMPORTANCE_ENABLED = os.getenv("AI_IMPORTANCE_ENABLED", "0") == "1"
 AI_AUTO_TUNE = os.getenv("AI_AUTO_TUNE", "1") == "1"
 _DEFAULT_AI_IMPORTANCE_MAX = 200
 _DEFAULT_AI_SEMANTIC_MAX = 50
@@ -188,7 +193,7 @@ AI_IMPORTANCE_MAX_ITEMS = _resolve_limit(
 )
 AI_IMPORTANCE_WEIGHT = float(os.getenv("AI_IMPORTANCE_WEIGHT", "1.0"))
 AI_QUALITY_ENABLED = os.getenv("AI_QUALITY_ENABLED", "1") == "1"
-AI_SEMANTIC_DEDUPE_ENABLED = os.getenv("AI_SEMANTIC_DEDUPE_ENABLED", "1") == "1"
+AI_SEMANTIC_DEDUPE_ENABLED = os.getenv("AI_SEMANTIC_DEDUPE_ENABLED", "0") == "1"
 AI_SEMANTIC_DEDUPE_MAX_ITEMS = _resolve_limit(
     "AI_SEMANTIC_DEDUPE_MAX_ITEMS",
     _DEFAULT_AI_SEMANTIC_MAX,

@@ -116,3 +116,21 @@ def test_too_few_items_keeps_existing_file_and_fails(monkeypatch, tmp_path) -> N
 
     assert json.loads(out.read_text(encoding="utf-8")) == before
     assert list((tmp_path / "archive").iterdir()) == []
+
+
+def test_post_ai_drop_reasons_are_recorded(monkeypatch, tmp_path) -> None:
+    """요약(LLM 호출) 후 버려진 기사의 사유를 metrics에 남긴다 (토큰 낭비 분석용)."""
+    monkeypatch.setattr(em, "MIN_TOP_ITEMS", 1)
+    monkeypatch.setattr(em, "MIN_PUBLISH_ITEMS", 1)
+    metrics_path = tmp_path / "metrics.json"
+    monkeypatch.setattr(em, "METRICS_JSON", str(metrics_path))
+    low = _item(1)
+    low["ai"]["quality_label"] = "low_quality"
+    low["ai"]["quality_reason"] = "단순 홍보성 기사"
+
+    digest = em.export_daily_digest_json([_item(0), low], str(tmp_path / "d.json"), CONFIG)
+
+    assert len(digest["items"]) == 1
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    assert metrics["postAiDropReasons"] == {"ai_low_quality": 1}
+    assert metrics["postAiDropDetails"]["ai_low_quality"] == {"단순 홍보성 기사": 1}

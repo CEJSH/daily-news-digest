@@ -4,6 +4,14 @@ import datetime
 from typing import Any, Callable
 
 from daily_news_digest.core.constants import (
+    LOCAL_GOV_COMMON_WORDS,
+    LOCAL_GOV_NAME_RE,
+    LOCAL_GOV_PROVINCE_RE,
+    LOCAL_GOV_SUBDISTRICT_RE,
+    LOCAL_GOV_TOKENS,
+    LOCAL_SCOPE_CHECK_CATEGORIES,
+    NATIONAL_SCOPE_BONUS,
+    NATIONAL_SCOPE_KEYWORDS,
     IMPACT_SIGNAL_LONG_TRIGGERS,
     SANCTIONS_KEYWORDS,
     TRADE_TARIFF_KEYWORDS,
@@ -401,16 +409,10 @@ class ItemFilterScorer:
         source_text = source_raw or source_name or ""
         if not source_text:
             return False
-        s = source_text.strip().lower()
-        for allowed in self._top_source_allowlist:
-            token = allowed.strip()
-            if not token:
-                continue
-            if len(token) < 3:
-                continue
-            if token.lower() in s:
-                return True
-        return False
+        # 부분 문자열 비교는 "도민연합뉴스"가 "연합뉴스"로 통과하는 등 지역 매체를 허용했다.
+        # 정규화한 언론사 이름이 허용 목록과 정확히 같을 때만 허용한다.
+        allowed = {normalize_source_name(a).lower() for a in self._top_source_allowlist}
+        return normalize_source_name(source_text).lower() in allowed
 
     def passes_emotional_filter(
         self,
@@ -517,6 +519,8 @@ class ItemFilterScorer:
             return "hard_exclude_url_hint"
         if contains_keyword(text_all, local_promo_keywords):
             return "local_promo"
+        if category in LOCAL_SCOPE_CHECK_CATEGORIES and self._is_local_government_news(text_all):
+            return "local_scope"
         if contains_keyword(text_all, exclude_keywords):
             if not self._has_structural_context(text_all, impact_signals, category):
                 return "exclude_keyword"
@@ -531,6 +535,26 @@ class ItemFilterScorer:
         if not self.passes_emotional_filter(category, text_all, impact_signals):
             return "emotional_filter"
         return None
+
+    @staticmethod
+    def national_scope_bonus(category: str, text_all: str) -> float:
+        """사회·헬스·환경 기사가 전국 단위 주체/범위를 언급하면 가산점."""
+        if category not in LOCAL_SCOPE_CHECK_CATEGORIES:
+            return 0.0
+        text = (text_all or "").lower()
+        return NATIONAL_SCOPE_BONUS if any(k in text for k in NATIONAL_SCOPE_KEYWORDS) else 0.0
+
+    @staticmethod
+    def _is_local_government_news(text: str) -> bool:
+        if any(tok in text for tok in LOCAL_GOV_TOKENS):
+            return True
+        if LOCAL_GOV_PROVINCE_RE.search(text) or LOCAL_GOV_SUBDISTRICT_RE.search(text):
+            return True
+        for m in LOCAL_GOV_NAME_RE.finditer(text):
+            word = m.group(1) + m.group(2)
+            if word not in LOCAL_GOV_COMMON_WORDS and m.group(1)[-1:] + m.group(2) not in LOCAL_GOV_COMMON_WORDS:
+                return True
+        return False
 
     def _is_political_commentary(self, text_lower: str) -> bool:
         if not text_lower:

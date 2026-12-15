@@ -200,7 +200,9 @@ class DigestPipeline:
             counts_src: dict[str, int],
             max_targets: dict[str, int],
             source_cap: int,
+            min_targets: dict[str, int] | None = None,
         ) -> list[Item]:
+            min_targets = min_targets or {}
             cap_labels = {clean_text(str(s)).lower() for s in SIGNAL_CAP_LABELS if s}
             if not SIGNAL_CAP_ENABLED or not cap_labels:
                 self._last_signal_cap_stats = {
@@ -267,6 +269,9 @@ class DigestPipeline:
                 if not victim_meta:
                     continue
                 v_cat, v_src = victim_meta
+                # 카테고리 최소 비율을 채우는 기사는 신호 상한 때문에 빼지 않는다.
+                if counts_cat.get(v_cat, 0) <= min_targets.get(v_cat, 0):
+                    continue
                 for replacement in remaining:
                     if _is_capped(replacement) and not _is_exempt(replacement):
                         continue
@@ -437,6 +442,7 @@ class DigestPipeline:
                 counts_src=counts_src,
                 max_targets=max_targets,
                 source_cap=source_cap,
+                min_targets=adjusted_min,
             )[:top_limit]
 
             min_shortfall = {
@@ -672,6 +678,7 @@ class DigestPipeline:
                     source_name,
                     text_all,
                 )
+                score += self._filter_scorer.national_scope_bonus(category, text_all)
                 if score < self._min_score:
                     feed_low_score += 1
                     self._metrics["fetch"]["lowScore"] += 1

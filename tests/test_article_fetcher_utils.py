@@ -28,3 +28,12 @@ def test_looks_like_article_text_accepts_normal_article_body() -> None:
         "회사는 세부 적용 기준과 일정도 함께 공지했다."
     )
     assert looks_like_article_text(article_text, min_chars=50) is True
+
+
+def test_looks_like_article_text_keeps_long_article_with_subscribe_footer() -> None:
+    body = "정부는 내년부터 반도체 장비 수출 허가 절차를 간소화한다고 밝혔다. " * 20
+    assert looks_like_article_text(body + " 기자 구독하기")
+
+
+def test_looks_like_article_text_rejects_short_login_wall() -> None:
+    assert not looks_like_article_text("이 기사는 유료 회원 전용입니다. 로그인 후 이용해 주세요. 구독 신청하기")

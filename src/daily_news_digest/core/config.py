@@ -210,6 +210,10 @@ ARTICLE_FETCH_ENABLED = os.getenv("ARTICLE_FETCH_ENABLED", "1") == "1"
 ARTICLE_FETCH_MAX_ITEMS = int(os.getenv("ARTICLE_FETCH_MAX_ITEMS", "200"))
 ARTICLE_FETCH_MIN_CHARS = int(os.getenv("ARTICLE_FETCH_MIN_CHARS", "300"))
 ARTICLE_FETCH_TIMEOUT_SEC = int(os.getenv("ARTICLE_FETCH_TIMEOUT_SEC", "6"))
+# 이보다 짧은 본문은 요약해도 "정보 부족"으로 버려지므로 LLM에 보내지 않는다.
+ARTICLE_TEXT_MIN_CHARS = int(os.getenv("ARTICLE_TEXT_MIN_CHARS", "200"))
+# 본문에 RSS 제목 단어가 이 비율 미만으로 나오면 다른 페이지를 받은 것으로 본다.
+ARTICLE_TITLE_MATCH_MIN_RATIO = float(os.getenv("ARTICLE_TITLE_MATCH_MIN_RATIO", "0.3"))
 FULLTEXT_LOG_ENABLED = os.getenv("FULLTEXT_LOG_ENABLED", "0") == "1"
 FULLTEXT_LOG_MAX_CHARS = int(os.getenv("FULLTEXT_LOG_MAX_CHARS", "50"))
 

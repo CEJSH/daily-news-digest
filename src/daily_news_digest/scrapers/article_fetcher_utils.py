@@ -155,6 +155,9 @@ _BAD_MARKERS = [
     "구독",
 ]
 
+_BAD_MARKER_SHORT_TEXT_CHARS = 200
+_BAD_MARKER_MULTI_TEXT_CHARS = 800
+
 _LISTING_HINTS = (
     "마켓시그널",
     "증권일반",
@@ -425,7 +428,12 @@ def looks_like_article_text(text: str, min_chars: int = 50) -> bool:
         return False
 
     lowered = t.lower()
-    if any(m in lowered for m in _BAD_MARKERS):
+    # "구독"/"로그인" 등은 정상 기사 하단에도 흔히 섞여 있다.
+    # 짧은 텍스트(로그인/구독 벽)이거나 여러 종류가 함께 나올 때만 본문이 아니라고 본다.
+    bad_hits = sum(1 for m in _BAD_MARKERS if m in lowered)
+    if bad_hits and len(t) < _BAD_MARKER_SHORT_TEXT_CHARS:
+        return False
+    if bad_hits >= 2 and len(t) < _BAD_MARKER_MULTI_TEXT_CHARS:
         return False
     # 카테고리/헤드라인 목록 페이지가 본문으로 오인되는 경우 방지.
     separator_hits = lowered.count(" - ")

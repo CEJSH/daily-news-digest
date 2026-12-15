@@ -134,3 +134,25 @@ def test_post_ai_drop_reasons_are_recorded(monkeypatch, tmp_path) -> None:
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
     assert metrics["postAiDropReasons"] == {"ai_low_quality": 1}
     assert metrics["postAiDropDetails"]["ai_low_quality"] == {"단순 홍보성 기사": 1}
+
+
+def test_post_ai_drop_samples_record_text_length_and_judge(monkeypatch, tmp_path) -> None:
+    """버려진 기사마다 본문 길이와 판정 주체(llm/rule)를 남겨 원인을 구분할 수 있게 한다."""
+    monkeypatch.setattr(em, "MIN_TOP_ITEMS", 1)
+    monkeypatch.setattr(em, "MIN_PUBLISH_ITEMS", 1)
+    metrics_path = tmp_path / "metrics.json"
+    monkeypatch.setattr(em, "METRICS_JSON", str(metrics_path))
+    low = _item(1)
+    low["ai"]["quality_label"] = "low_quality"
+    low["ai"]["quality_reason"] = "정보 부족"
+    low["ai"]["quality_by"] = "llm"
+
+    em.export_daily_digest_json([_item(0), low], str(tmp_path / "d.json"), CONFIG)
+
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    samples = metrics["postAiDropSamples"]
+    assert len(samples) == 1
+    assert samples[0]["by"] == "llm"
+    assert samples[0]["detail"] == "정보 부족"
+    assert samples[0]["textLen"] == len(low["fullText"].strip())
+    assert samples[0]["source"] == "source1"

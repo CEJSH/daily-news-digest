@@ -5,7 +5,12 @@ import math
 import re
 from typing import Any, Callable
 
-from daily_news_digest.core.config import FULLTEXT_LOG_ENABLED, FULLTEXT_LOG_MAX_CHARS
+from daily_news_digest.core.config import (
+    ARTICLE_TEXT_MIN_CHARS,
+    ARTICLE_TITLE_MATCH_MIN_RATIO,
+    FULLTEXT_LOG_ENABLED,
+    FULLTEXT_LOG_MAX_CHARS,
+)
 from daily_news_digest.processing.constants import DEFAULT_TOP_MIX_TARGET
 from daily_news_digest.core.constants import (
     DEDUPE_NOISE_WORDS,
@@ -35,6 +40,36 @@ _NUMERIC_TOKEN_RE = re.compile(
     r"억원|조원|만원|천만원|백만원|억|조|만|천|백|k|m|bn|b|t|million|billion|trillion))?(?!\w)",
     re.IGNORECASE,
 )
+
+_TITLE_TOKEN_RE = re.compile(r"[가-힣]{2,}|[A-Za-z][A-Za-z0-9]{2,}|\d+")
+_TITLE_MATCH_STOPWORDS = {
+    "the", "and", "for", "with", "after", "over", "from", "into", "says", "said",
+    "will", "its", "are", "was", "has", "have", "new", "how", "why", "what", "amid",
+    "this", "that", "than", "more", "about", "속보", "단독", "종합",
+}
+
+
+def title_match_ratio(title: str, text: str) -> float | None:
+    """RSS 제목의 핵심 단어가 본문에 얼마나 나오는지 (0~1). 판단할 단어가 부족하면 None."""
+    tokens = []
+    for tok in _TITLE_TOKEN_RE.findall(title or ""):
+        low = tok.lower()
+        if low in _TITLE_MATCH_STOPWORDS:
+            continue
+        tokens.append(low)
+    tokens = list(dict.fromkeys(tokens))
+    if len(tokens) < 3:
+        return None
+    body = (text or "").lower()
+    matched = 0
+    for tok in tokens:
+        if tok in body:
+            matched += 1
+        elif re.match(r"[가-힣]", tok) and len(tok) >= 3 and tok[:-1] in body:
+            # 조사가 붙은 제목 단어 (예: "논란에" -> "논란")
+            matched += 1
+    return matched / len(tokens)
+
 
 try:
     from daily_news_digest.scrapers.article_fetcher import FetchResult
@@ -882,12 +917,18 @@ class AIEnrichmentService:
                     continue
 
             failure_reasons: list[str] = []
-            if text and len(text.strip()) >= 50:
+            text_len = len((text or "").strip())
+            match_ratio = title_match_ratio(item.get("title") or "", text) if text_len else None
+            item["fullTextLen"] = text_len
+            if text_len < ARTICLE_TEXT_MIN_CHARS:
+                failure_reasons.append(f"본문 {ARTICLE_TEXT_MIN_CHARS}자 미만({text_len})")
+            elif match_ratio is not None and match_ratio < ARTICLE_TITLE_MATCH_MIN_RATIO:
+                # 언론사 메뉴/광고/다른 기사 페이지를 받은 경우. 요약해도 "본문 불일치"로 버려진다.
+                failure_reasons.append(f"본문-제목 불일치({match_ratio:.2f})")
+            else:
                 item["fullText"] = text
                 fetch_succeeded += 1
                 self._log_full_text(item, text, "prefetch", notes_local)
-            else:
-                failure_reasons.append("본문 50자 미만")
 
             if extractor == "none":
                 failure_reasons.append("extractor=none")

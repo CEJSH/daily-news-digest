@@ -1277,6 +1277,8 @@ def export_daily_digest_json(
         "postAiDropDetails": {},
         # 버려진 항목별 진단: 본문 길이, 판정 주체(llm/rule), 출처
         "postAiDropSamples": [],
+        # 요약 결과에 대한 코드 규칙 경고 (기사를 버리지 않음): 규칙별 건수
+        "qualityRuleWarnings": {},
         "impactLabels": {},
         "sources": {},
         "categories": {},
@@ -1357,6 +1359,10 @@ def export_daily_digest_json(
             ai_result = enrich_item_with_ai(item) or {}
         elif not isinstance(ai_result, dict):
             ai_result = {}
+        if ai_used:
+            for warning in ai_result.get("quality_warnings") or []:
+                counts = metrics["qualityRuleWarnings"]
+                counts[str(warning)] = counts.get(str(warning), 0) + 1
         title_ko = clean_text(ai_result.get("title_ko") or "")
         title_from_ai = False
         if title_ko:

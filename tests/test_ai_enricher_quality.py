@@ -29,7 +29,8 @@ def test_normalize_summary_lines_filters_bad_and_uses_fallback() -> None:
     ]
 
 
-def test_apply_quality_guardrails_marks_low_info() -> None:
+def test_quality_rules_warn_but_do_not_override_llm_ok() -> None:
+    """코드 규칙은 경고만 남기고 LLM 의 ok 판정을 low_quality 로 바꾸지 않는다."""
     label, reason, tags = ai._apply_quality_guardrails(
         quality_label="ok",
         quality_reason="",
@@ -38,9 +39,24 @@ def test_apply_quality_guardrails_marks_low_info() -> None:
         summary_lines=["짧은 문장입니다."],
         why_important="영향이 있습니다.",
     )
-    assert label == "low_quality"
-    assert reason == "정보 부족"
-    assert tags == []
+    assert label == "ok"
+    assert reason == "정보성 기사"
+    warnings = ai._quality_rule_warnings("제목", ["피해 규모는 확인되지 않았습니다."], "영향이 있습니다.")
+    assert "summary_generic:확인되지" in warnings
+    assert "summary_short" in warnings
+    assert "why_short" in warnings
+
+
+def test_llm_quality_tags_still_mark_low_quality() -> None:
+    label, reason, _ = ai._apply_quality_guardrails(
+        quality_label="ok",
+        quality_reason="",
+        quality_tags=["promo"],
+        title="제목",
+        summary_lines=["충분히 긴 요약 문장입니다." * 5],
+        why_important="정부 정책 변화로 반도체 수출 비용이 늘어날 수 있습니다.",
+    )
+    assert (label, reason) == ("low_quality", "홍보성")
 
 
 def test_filter_impact_signal_objects_adds_sanctions_when_evidence_present() -> None:

@@ -5,6 +5,7 @@ import os
 from daily_news_digest.utils import clean_text, sanitize_text
 from daily_news_digest.processing.enrichment_utils import (
     _apply_quality_guardrails,
+    _quality_rule_warnings,
     _fallback_why_important,
     _filter_impact_signal_objects,
     _normalize_category_label,
@@ -138,6 +139,7 @@ def enrich_item_with_ai(item: dict) -> dict:
     category_label = _normalize_category_label(payload.get("category_label") or payload.get("category"))
 
     llm_low_quality = quality_label == "low_quality"
+    quality_warnings = _quality_rule_warnings(title_ko or title, summary_lines, why_important)
     quality_label, quality_reason, quality_tags = _apply_quality_guardrails(
         quality_label=quality_label,
         quality_reason=quality_reason,
@@ -160,7 +162,9 @@ def enrich_item_with_ai(item: dict) -> dict:
         "quality_label": quality_label,
         "quality_reason": quality_reason,
         "quality_tags": quality_tags,
-        # low_quality 판정 주체: "llm"(모델이 직접) / "rule"(코드 가드레일) / ""(정상)
-        "quality_by": "llm" if llm_low_quality else ("rule" if quality_label == "low_quality" else ""),
+        # low_quality 판정 주체: "llm"(모델이 직접) / "llm_tag"(모델이 붙인 홍보성 등 태그) / ""(정상)
+        "quality_by": "llm" if llm_low_quality else ("llm_tag" if quality_label == "low_quality" else ""),
+        # 코드 규칙 경고 (기사를 버리지 않음, metrics 의 qualityRuleWarnings 로 집계)
+        "quality_warnings": quality_warnings,
         "category_label": category_label,
     }

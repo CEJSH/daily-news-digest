@@ -156,3 +156,20 @@ def test_post_ai_drop_samples_record_text_length_and_judge(monkeypatch, tmp_path
     assert samples[0]["detail"] == "정보 부족"
     assert samples[0]["textLen"] == len(low["fullText"].strip())
     assert samples[0]["source"] == "source1"
+
+
+def test_rule_warnings_are_counted_and_item_is_published(monkeypatch, tmp_path) -> None:
+    """코드 규칙 경고만 있는 기사는 발행되고, 경고는 metrics 에 집계된다."""
+    monkeypatch.setattr(em, "MIN_TOP_ITEMS", 1)
+    monkeypatch.setattr(em, "MIN_PUBLISH_ITEMS", 1)
+    metrics_path = tmp_path / "metrics.json"
+    monkeypatch.setattr(em, "METRICS_JSON", str(metrics_path))
+    warned = _item(1)
+    warned["ai"]["quality_warnings"] = ["summary_generic:확인되지", "why_weak"]
+
+    digest = em.export_daily_digest_json([_item(0), warned], str(tmp_path / "d.json"), CONFIG)
+
+    assert len(digest["items"]) == 2
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    assert metrics["qualityRuleWarnings"] == {"summary_generic:확인되지": 1, "why_weak": 1}
+    assert metrics["postAiDropReasons"] == {}

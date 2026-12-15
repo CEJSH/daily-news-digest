@@ -98,6 +98,36 @@ RSS_SOURCES = [
         "topic": "국내_정책_규제",
         "url": "https://news.google.com/rss/search?q=국회+OR+입법+OR+시행령+OR+가이드라인+OR+금융위원회+OR+공정거래위원회+OR+개인정보보호위원회+OR+과학기술정보통신부+-연예+-스포츠+-칼럼&hl=ko&gl=KR&ceid=KR:ko",
         "limit": 15
+    },
+    # 8) 사회: 노동·고용
+    {
+        "topic": "사회_노동",
+        "url": "https://news.google.com/rss/search?q=최저임금+OR+고용노동부+OR+노사+OR+파업+OR+중대재해+OR+산업재해+OR+근로시간+-칼럼+-연예+-스포츠&hl=ko&gl=KR&ceid=KR:ko",
+        "limit": 10
+    },
+    # 9) 사회: 교육·인구·돌봄
+    {
+        "topic": "사회_교육_인구",
+        "url": "https://news.google.com/rss/search?q=교육부+OR+입시+OR+저출생+OR+인구+OR+고령화+OR+돌봄+OR+보육+-칼럼+-연예+-스포츠&hl=ko&gl=KR&ceid=KR:ko",
+        "limit": 10
+    },
+    # 10) 사회: 복지·연금·주거
+    {
+        "topic": "사회_복지_주거",
+        "url": "https://news.google.com/rss/search?q=국민연금+OR+건강보험+OR+복지+OR+기초생활+OR+주거+OR+전세+OR+청약+-칼럼+-연예+-스포츠&hl=ko&gl=KR&ceid=KR:ko",
+        "limit": 10
+    },
+    # 11) 헬스: 의료 제도·보건
+    {
+        "topic": "헬스_의료",
+        "url": "https://news.google.com/rss/search?q=보건복지부+OR+의료개혁+OR+의대+OR+질병관리청+OR+감염병+OR+약가+OR+필수의료+-칼럼+-연예+-스포츠&hl=ko&gl=KR&ceid=KR:ko",
+        "limit": 10
+    },
+    # 12) 환경: 기후·탄소
+    {
+        "topic": "환경_기후",
+        "url": "https://news.google.com/rss/search?q=기후위기+OR+탄소중립+OR+온실가스+OR+기후변화+OR+환경부+OR+탄소배출권+-칼럼+-연예+-스포츠&hl=ko&gl=KR&ceid=KR:ko",
+        "limit": 10
     }
 
 ]

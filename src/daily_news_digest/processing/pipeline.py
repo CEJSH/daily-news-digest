@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any, Callable
 
 import hashlib
+import time
 
 import feedparser
 
@@ -119,8 +120,13 @@ class DigestPipeline:
         output_json: str,
         dedupe_history_path: str,
         dedupe_recent_days: int,
+        feed_retry_delays: tuple[float, ...] = (3.0, 10.0),
+        sleep_func: Callable[[float], None] = time.sleep,
     ) -> None:
         self._entry_parser = entry_parser
+        # 피드가 일시적으로 HTML 오류 페이지(429/503 등)를 주면 파싱이 실패한다. 잠시 뒤 다시 받는다.
+        self._feed_retry_delays = feed_retry_delays
+        self._sleep = sleep_func
         self._filter_scorer = filter_scorer
         self._dedupe_engine = dedupe_engine
         self._ai_service = ai_service
@@ -526,6 +532,7 @@ class DigestPipeline:
                 "feedsAttempted": 0,
                 "feedFailures": 0,
                 "feedWarnings": 0,
+                "feedRetries": 0,
                 "feedFailureReasons": {},
             },
             "dedupe": {},
@@ -554,6 +561,17 @@ class DigestPipeline:
             self._metrics["fetch"]["feedsAttempted"] += 1
             feed = self._feed_parser(url)
             entries = list(getattr(feed, "entries", []) or [])
+            for delay in self._feed_retry_delays:
+                if entries or not getattr(feed, "bozo", 0):
+                    break
+                self._log(
+                    f"피드 재시도: {topic} {delay:g}초 후 "
+                    f"(status={getattr(feed, 'status', '?')})"
+                )
+                self._metrics["fetch"]["feedRetries"] += 1
+                self._sleep(delay)
+                feed = self._feed_parser(url)
+                entries = list(getattr(feed, "entries", []) or [])
             is_bozo = bool(getattr(feed, "bozo", 0))
             if is_bozo:
                 bozo_exc = getattr(feed, "bozo_exception", None)
@@ -562,7 +580,10 @@ class DigestPipeline:
                 reason_counts[reason] = reason_counts.get(reason, 0) + 1
                 if not entries:
                     self._metrics["fetch"]["feedFailures"] += 1
-                    self._log(f"⚠️ 피드 실패: {topic} url={url[:80]} reason={reason}")
+                    self._log(
+                        f"⚠️ 피드 실패: {topic} url={url[:80]} reason={reason} "
+                        f"status={getattr(feed, 'status', '?')}"
+                    )
                     continue
                 self._metrics["fetch"]["feedWarnings"] += 1
                 self._log(f"⚠️ 피드 경고(처리 계속): {topic} reason={reason} entries={len(entries)}")

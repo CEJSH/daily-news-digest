@@ -10,6 +10,7 @@ from daily_news_digest.core.constants import (
     normalize_source_name,
 )
 from daily_news_digest.processing.types import Item
+from daily_news_digest.processing.keyword_match import contains_keyword
 from daily_news_digest.utils import parse_datetime_utc
 
 
@@ -510,13 +511,13 @@ class ItemFilterScorer:
         exclude_keywords: list[str],
         local_promo_keywords: list[str],
     ) -> str | None:
-        if any(bad in text_all for bad in hard_exclude_keywords):
+        if contains_keyword(text_all, hard_exclude_keywords):
             return "hard_exclude_keyword"
         if any(hint in link_lower for hint in hard_exclude_url_hints):
             return "hard_exclude_url_hint"
-        if any(bad in text_all for bad in local_promo_keywords):
+        if contains_keyword(text_all, local_promo_keywords):
             return "local_promo"
-        if any(bad in text_all for bad in exclude_keywords):
+        if contains_keyword(text_all, exclude_keywords):
             if not self._has_structural_context(text_all, impact_signals, category):
                 return "exclude_keyword"
         if self._is_political_commentary(text_all):

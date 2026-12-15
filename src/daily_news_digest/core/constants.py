@@ -3,11 +3,31 @@ from __future__ import annotations
 import re
 
 HARD_EXCLUDE_KEYWORDS = [  # 보고서/행사/홍보성 등 즉시 제외 키워드
-    "동향", "동향리포트", "리포트", "브리프", "백서", "자료집", "보고서", "연구보고서",
-    "세미나", "웨비나", "컨퍼런스", "포럼", "행사", "모집", "신청", "접수",
+    # "보고서"/"신청"/"접수"는 단독으로 쓰면 "분기 보고서 제출", "파산 신청", "신고 접수" 같은
+    # 정상 기사까지 걸려서, 행사·발간 공지에 쓰이는 표현으로 좁혔다.
+    # "브리프"는 "[차이나 브리프]"처럼 언론사 정규 코너명으로도 쓰여 제외했다.
+    "동향", "동향리포트", "리포트", "백서", "자료집", "연구보고서", "보고서 발간", "보고서를 발간",
+    "세미나", "웨비나", "컨퍼런스", "포럼", "행사", "모집",
+    "참가 신청", "참여 신청", "신청 접수", "신청하세요", "접수 중", "접수 마감", "접수 시작",
     "홍보", "프로모션", "할인", "출시기념", "기자수첩",
+    # 영문은 단어 경계로 매칭한다 (processing/keyword_match.py). "reports"/"reported"는 걸리지 않는다.
     "whitepaper", "report", "brief", "webinar", "conference", "forum",
     "promotion", "apply now"
+]
+
+# 제외 키워드 검사 전에 지우는 정상 표현. 키워드와 겹치지만 뉴스에서 흔히 쓰이는 말.
+KEYWORD_ALLOW_PHRASES = [
+    # HARD_EXCLUDE_KEYWORDS
+    "jobs report", "earnings report", "news report", "media report", "press report",
+    "report shows", "report says", "report finds", "report found", "report suggests",
+    "press conference", "news conference", "world economic forum",
+    "할인율", "행사하", "행사할", "행사해", "행사한", "권 행사", "권을 행사", "력 행사", "력을 행사",
+    "자금 모집",
+    # EXCLUDE_KEYWORDS ("스타"는 연예 키워드, "actor"는 배우)
+    "threat actor", "nexus actor", "state actor", "malicious actor",
+    "스타트업", "스타링크", "스타십", "스타벅스", "스타게이트",
+    # LOCAL_PROMO_KEYWORDS
+    "카페24",
 ]
 
 HARD_EXCLUDE_URL_HINTS = [  # URL에 포함되면 제외하는 힌트 경로
@@ -65,7 +85,8 @@ SOURCE_TIER_B = {  # 신뢰도 B 등급 소스(보조 선별)
 LOCAL_PROMO_KEYWORDS = [  # 지역 홍보·장터성 콘텐츠 제외 키워드
     "지역 특산품", "특산품", "홈쇼핑", "완판", "매진", "품절",
     "지역 축제", "지역 행사", "마을 축제", "농촌 체험", "어촌 체험", "체험 행사",
-    "지역 소식", "지역 주민", "주민", "마을 주민", "읍사무소", "면사무소", "마을회관",
+    # 단독 "주민"은 "원주민", "주민 반발", "주민소송" 같은 산업 기사까지 걸려 제외했다.
+    "지역 소식", "지역 주민", "마을 주민", "읍사무소", "면사무소", "마을회관",
     "전통시장", "지역 상권", "지역경제 활성화", "관광객", "관광지", "맛집", "카페",
     "local festival", "local community", "town festival", "county fair", "home shopping",
     "sold out", "local residents", "community event"
@@ -473,18 +494,39 @@ NUMERIC_UNIT_ALIASES = {
     "trillion": "t",
 }
 
+# 같은 언론사(또는 같은 계열)의 표기 변형 -> 대표 이름. 키는 소문자·공백 정리 후 비교한다.
+SOURCE_ALIASES = {
+    "연합": "연합뉴스", "연합뉴스tv": "연합뉴스", "연합뉴스 한민족센터": "연합뉴스",
+    "연합인포맥스": "연합뉴스", "yonhap news agency": "연합뉴스",
+    "중앙": "중앙일보", "조선": "조선일보", "동아": "동아일보",
+    "mtn 머니투데이방송": "머니투데이", "mtn": "머니투데이",
+    "sbs biz": "SBS", "mylovekbs": "KBS", "imnews": "MBC",
+    "thomson reuters": "Reuters", "reuters.com": "Reuters",
+    "the wall street journal": "WSJ", "wall street journal": "WSJ",
+    "the new york times": "NYT", "new york times": "NYT",
+    "wired": "Wired", "cnbc": "CNBC", "zdnet korea": "ZDNet Korea",
+    "매일경제 마켓": "매일경제", "kbs 뉴스": "KBS", "ytn 사이언스": "YTN", "afp.com": "AFP",
+    "goldman sachs": "Goldman Sachs", "goldman sachs (global research)": "Goldman Sachs",
+    "goldman sachs asset management": "Goldman Sachs",
+}
+
+
 def normalize_source_name(source_name: str) -> str:
+    """언론사 이름을 대표 이름으로 정리한다 (언론사별 상한·등급 판정 키 겸 화면 표시용).
+
+    예전에는 첫 단어만 남기고 "일보/신문/뉴스" 접미사를 잘라 "연합", "중앙", "전자", "The"처럼
+    표시됐고, "The Verge"가 "The Wall Street Journal"과 같은 키("the")로 묶여 A등급이 됐다.
+    지금은 전체 이름을 유지하고, 방송 계열 "TV" 접미사와 SOURCE_ALIASES 의 표기 변형만 합친다.
+    """
     if not source_name:
         return ""
-    text = re.sub(r"[^0-9a-zA-Z가-힣\s]", " ", source_name)
-    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", str(source_name)).strip()
     if not text:
         return ""
-    token = text.split(" ")[0]
-    lowered = token.lower()
-    for suf in MEDIA_SUFFIXES:
-        suf_lower = suf.lower()
-        if lowered.endswith(suf_lower) and len(token) > len(suf):
-            token = token[: -len(suf)].strip()
-            break
-    return token or text
+    alias = SOURCE_ALIASES.get(text.lower())
+    if alias:
+        return alias
+    stripped = re.sub(r"\s*tv$", "", text, flags=re.IGNORECASE).strip()
+    if stripped and stripped != text:
+        return SOURCE_ALIASES.get(stripped.lower(), stripped)
+    return text

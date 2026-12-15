@@ -4,9 +4,10 @@ import atexit
 import logging
 import random
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
-from typing import Optional, Sequence
+from typing import Callable, Optional, Sequence
 
 from playwright.sync_api import BrowserContext
 from playwright.sync_api import Error as PlaywrightError
@@ -41,6 +42,8 @@ except Exception:
     trafilatura = None  # type: ignore[assignment]
 
 logger = logging.getLogger(__name__)
+
+_MAX_RETRY_AFTER_SEC = 60
 
 
 # -----------------------------
@@ -353,13 +356,23 @@ class ArticleFetcher:
         log: Optional[logging.Logger] = None,
         client: Optional[PlaywrightClient] = None,
         extractor: Optional[TextExtractor] = None,
+        sleep_func: Callable[[float], None] = time.sleep,
     ) -> None:
         self._config = config or ArticleFetcherConfig()
         self._log = log or logger
         self._client = client or PlaywrightClient(self._config, self._log)
         default_ua = random.choice(self._config.user_agents) if self._config.user_agents else "Mozilla/5.0"
         self._extractor = extractor or TextExtractor(self._config.min_text_chars, user_agent=default_ua)
+        self._sleep = sleep_func
+        self._rate_limit_waited = 0.0
         atexit.register(self._client.close)
+
+    @staticmethod
+    def _retry_after_seconds(headers: dict[str, str], default: float) -> float:
+        raw = (headers or {}).get("retry-after", "").strip()
+        if raw.isdigit():
+            return float(min(int(raw), _MAX_RETRY_AFTER_SEC))
+        return default
 
     def fetch(self, url: str, timeout_sec: Optional[int] = None, max_chars: Optional[int] = None) -> FetchResult:
         notes: list[str] = []
@@ -370,6 +383,19 @@ class ArticleFetcher:
         self._log.info("fetch_start: %s", url)
 
         resp, err = self._fetch_initial(url, timeout, notes)
+        # Google News 가 요청 과다(429)를 주면 잠시 기다렸다가 다시 시도한다.
+        for delay in self._config.rate_limit_retry_delays_sec:
+            if resp is None or resp.status != 429:
+                break
+            wait = self._retry_after_seconds(resp.headers, default=delay)
+            if self._rate_limit_waited + wait > self._config.rate_limit_total_budget_sec:
+                notes.append("rate_limited_budget_exhausted")
+                break
+            self._rate_limit_waited += wait
+            notes.append(f"rate_limited_retry_after:{wait:g}")
+            self._log.warning("rate limited (429), retry in %ss: %s", wait, url)
+            self._sleep(wait)
+            resp, err = self._fetch_initial(url, timeout, notes)
         if err or resp is None:
             return self._build_error_result(requested_url, url, err, notes)
 

@@ -14,12 +14,12 @@ def test_pipeline_stage_ai_is_off_by_default(monkeypatch) -> None:
     assert config.AI_SEMANTIC_DEDUPE_ENABLED is False
 
 
-def test_ai_input_is_capped_at_3000_chars(monkeypatch) -> None:
+def test_ai_input_is_capped_at_4500_chars(monkeypatch) -> None:
     monkeypatch.delenv("AI_INPUT_MAX_CHARS", raising=False)
     from daily_news_digest.processing import ai_enricher
 
     ai_enricher = importlib.reload(ai_enricher)
-    assert len(ai_enricher._pick_ai_input_text("가" * 5000)) == 3000
+    assert len(ai_enricher._pick_ai_input_text("가" * 5000)) == 4500
 
 
 def test_pipeline_ai_functions_import_cleanly() -> None:

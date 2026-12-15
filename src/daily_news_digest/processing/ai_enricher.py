@@ -34,8 +34,8 @@ if load_dotenv:
     _repo_root = Path(__file__).resolve().parents[3]
     load_dotenv(dotenv_path=_repo_root / ".env")
 
-# 토큰 절감: 핵심 내용은 대부분 기사 앞부분에 있다 (근거 검증은 별도로 전체 본문 기준).
-AI_INPUT_MAX_CHARS = int(os.getenv("AI_INPUT_MAX_CHARS", "3000"))
+# 요약 입력 상한. 3000자에서는 요약 품질이 떨어져 4500자로 조정 (근거 검증은 별도로 전체 본문 기준).
+AI_INPUT_MAX_CHARS = int(os.getenv("AI_INPUT_MAX_CHARS", "4500"))
 AI_IMPACT_EVIDENCE_MIN_CHARS = int(os.getenv("AI_IMPACT_EVIDENCE_MIN_CHARS", "400"))
 
 # Backwards-compatible alias

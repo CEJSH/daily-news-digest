@@ -20,6 +20,7 @@ from daily_news_digest.core.config import (
     LOW_QUALITY_DOWNGRADE_RATIONALE,
     LOW_QUALITY_POLICY,
     METRICS_JSON,
+    MIN_PUBLISH_ITEMS,
     MIN_TOP_ITEMS,
     TOP_LIMIT,
     TITLE_DEDUPE_JACCARD,
@@ -371,14 +372,25 @@ def _pick_summary_source(
         return base
     return ""
 
-def _load_existing_digest(path: str) -> DailyDigest | None:
-    """기존 digest 파일 로드."""
-    return _safe_read_json(path, None)
+_FALLBACK_WHY_IMPORTANT = "기사 본문을 바탕으로 한 중요성 설명이 충분히 제공되지 않았습니다."
+_FALLBACK_IMPORTANCE_RATIONALE = "근거: 기사 텍스트에서 명확한 수치나 범위 근거를 찾지 못했습니다."
+_NO_FULLTEXT_WHY_IMPORTANT = "본문 확보 실패로 판단 불가입니다."
 
-def _is_valid_digest(digest: dict) -> bool:
-    """MVP 안전장치: 최소 개수 + 핵심 필드 존재 여부만 검사 (엄격하게)."""
-    valid, _ = _validate_digest(digest)
-    return valid
+
+def _is_degraded_item(item: dict) -> bool:
+    """독자에게 보여줄 가치가 없는 항목(AI 요약 실패·본문 미확보·드롭)인지 판정."""
+    if item.get("status") == "dropped":
+        return True
+    why = clean_text(item.get("whyImportant") or "")
+    if not why or why in {_FALLBACK_WHY_IMPORTANT, _NO_FULLTEXT_WHY_IMPORTANT} or why.startswith("요약 불가"):
+        return True
+    summary = item.get("summary") or []
+    lines = summary if isinstance(summary, list) else [summary]
+    lines = [clean_text(str(line)) for line in lines if line]
+    if not lines or any(line.startswith("요약 불가") for line in lines):
+        return True
+    return False
+
 
 def _missing_required_fields(item: dict, required: set[str]) -> list[str]:
     return [key for key in required if key not in item]
@@ -1378,12 +1390,12 @@ def export_daily_digest_json(
         def _fallback_why() -> str:
             if drop_reason or status_value == "dropped":
                 return f"요약 불가: {_drop_reason_message(drop_reason)}"
-            return "기사 본문을 바탕으로 한 중요성 설명이 충분히 제공되지 않았습니다."
+            return _FALLBACK_WHY_IMPORTANT
 
         def _fallback_importance_rationale() -> str:
             if drop_reason or status_value == "dropped":
                 return f"근거: {_drop_reason_message(drop_reason)}"
-            return "근거: 기사 텍스트에서 명확한 수치나 범위 근거를 찾지 못했습니다."
+            return _FALLBACK_IMPORTANCE_RATIONALE
 
         why_important = clean_text(ai_result.get("why_important") or item.get("whyImportant") or "")
         importance_rationale = clean_text(ai_result.get("importance_rationale") or item.get("importanceRationale") or "")
@@ -1392,7 +1404,7 @@ def export_daily_digest_json(
         if not importance_rationale:
             importance_rationale = _fallback_importance_rationale()
         if full_text_len < 50 and not is_merged:
-            why_important = "본문 확보 실패로 판단 불가입니다."
+            why_important = _NO_FULLTEXT_WHY_IMPORTANT
             importance_rationale = "근거: 본문 확보 실패로 판단 불가입니다."
         if (drop_reason or status_value == "dropped") and not is_merged:
             why_important = _fallback_why()
@@ -1571,6 +1583,12 @@ def export_daily_digest_json(
         "maxPerSource": max_source,
     }
 
+    degraded = [it for it in items_out if _is_degraded_item(it)]
+    if degraded:
+        items_out = [it for it in items_out if not _is_degraded_item(it)]
+        metrics["degradedExcluded"] = len(degraded)
+        print(f"⚠️ 품질 미달 항목 {len(degraded)}개를 발행 대상에서 제외했습니다 (AI 요약 실패·본문 미확보 등).")
+
     digest = {
         "date": date_str,
         "selectionCriteria": config["selection_criteria"],
@@ -1599,8 +1617,8 @@ def export_daily_digest_json(
 
     valid, error = _validate_digest(digest)
     if not valid:
-        if error == "INVALID_DIGEST" and 0 < len(items_out) < MIN_TOP_ITEMS:
-            print(f"⚠️ 최소 개수({MIN_TOP_ITEMS}) 미달로 {len(items_out)}개만 저장합니다.")
+        if error == "INVALID_DIGEST" and MIN_PUBLISH_ITEMS <= len(items_out) < MIN_TOP_ITEMS:
+            print(f"⚠️ 권장 개수({MIN_TOP_ITEMS}) 미달이지만 정상 기사 {len(items_out)}개로 발행합니다.")
             _atomic_write_json(output_path, digest)
             try:
                 _write_archive_snapshot(digest)
@@ -1636,12 +1654,10 @@ def export_daily_digest_json(
             "ERROR: STALE_INCIDENT_ITEM",
         }:
             raise RuntimeError(error)
-        existing = _load_existing_digest(output_path)
-        if existing and _is_valid_digest(existing):
-            print(f"⚠️ 오늘 digest 생성이 불완전하여 기존 파일({output_path})을 유지합니다.")
-            return existing
+        # 기존 호는 건드리지 않는다. 조용히 성공 처리하면 발행 중단을 아무도 모르므로 실패로 종료한다.
         raise RuntimeError(
-            f"digest 생성 실패: 유효한 {MIN_TOP_ITEMS}~{TOP_LIMIT}개 뉴스가 생성되지 않았고 기존 파일도 없습니다."
+            f"digest 생성 실패: 정상 기사 {len(items_out)}개(품질 미달 제외 {len(degraded)}개)로 "
+            f"발행 최소치({MIN_PUBLISH_ITEMS})에 못 미쳐 기존 파일({output_path})을 유지합니다."
         )
 
     _atomic_write_json(output_path, digest)

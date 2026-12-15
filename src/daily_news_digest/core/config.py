@@ -123,6 +123,9 @@ QUESTION_OF_THE_DAY = "정보를 덜 보는 것이 오히려 더 똑똑한 소�
 
 TOP_LIMIT = 20
 MIN_TOP_ITEMS = int(os.getenv("MIN_TOP_ITEMS", "5"))
+# MIN_TOP_ITEMS 미만이어도 이 개수 이상의 "정상" 기사가 있으면 발행한다(후보가 부족한 날 대비).
+# 이보다 적으면 기존 호를 유지하고 실패로 종료한다.
+MIN_PUBLISH_ITEMS = int(os.getenv("MIN_PUBLISH_ITEMS", "3"))
 MIN_SCORE = 0.0
 MAX_ENTRIES_PER_FEED = 150
 TITLE_DEDUPE_JACCARD = float(os.getenv("TITLE_DEDUPE_JACCARD", "0.55"))

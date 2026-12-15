@@ -54,6 +54,7 @@ jobs:
           test -f data/index.json
 
       - name: Commit & push if changed
+        id: publish
         run: |
           git config user.name "digest-bot"
           git config user.email "digest-bot@users.noreply.github.com"
@@ -68,6 +69,20 @@ jobs:
 
           git commit -m "chore: update daily digest ($(date -u +'%Y-%m-%d'))"
           git push
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      # 프론트엔드는 빌드 시점에 데이터를 읽어 호별 SEO 페이지·OG 이미지를 만든다.
+      # 새 호가 커밋되면 Vercel Deploy Hook으로 재배포한다 (시크릿 미설정 시 건너뜀).
+      - name: Trigger frontend redeploy
+        if: steps.publish.outputs.published == 'true'
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "VERCEL_DEPLOY_HOOK 미설정: 재배포 건너뜀"
+            exit 0
+          fi
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK" > /dev/null
 
       # 발행 실패를 조용히 넘기지 않도록 이슈로 알린다 (이슈 생성 시 저장소 소유자에게 GitHub 알림/메일 발송).
       # 같은 제목의 열린 이슈가 있으면 새로 만들지 않고 댓글만 추가한다.

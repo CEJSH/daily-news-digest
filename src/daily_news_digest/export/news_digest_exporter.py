@@ -15,6 +15,7 @@ from daily_news_digest.core.config import (
 )
 from daily_news_digest.processing.pipeline import build_default_pipeline
 from daily_news_digest.export.export_manager import export_daily_digest_json
+from daily_news_digest.processing.llm_client import get_llm_usage
 
 
 def _log(message: str) -> None:
@@ -43,7 +44,7 @@ def main() -> None:
             top_items,
             OUTPUT_JSON,
             config,
-            metrics_extra={"signalCap": signal_cap_stats, "pipeline": pipeline_metrics},
+            metrics_extra={"signalCap": signal_cap_stats, "pipeline": pipeline_metrics, "llmUsage": get_llm_usage()},
         )
         _log(f"완료! {OUTPUT_JSON} 파일이 생성되었습니다.")
 
@@ -51,6 +52,17 @@ def main() -> None:
         print("❌ 오류 발생:", e)
         traceback.print_exc()
         raise SystemExit(1)
+    finally:
+        _log_llm_usage()
+
+
+def _log_llm_usage() -> None:
+    u = get_llm_usage()
+    _log(
+        "LLM 사용량: "
+        f"요청 {u['requests']}회(성공 {u['succeeded']}, 실패 {u['failed']}), "
+        f"입력 {u['promptTokens']:,} 토큰(캐시 {u['cachedTokens']:,}), 출력 {u['outputTokens']:,} 토큰"
+    )
 
 
 if __name__ == "__main__":

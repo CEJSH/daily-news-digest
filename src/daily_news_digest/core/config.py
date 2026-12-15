@@ -102,6 +102,26 @@ RSS_SOURCES = [
 
 ]
 
+
+# Google News 검색은 기간을 지정하지 않으면 관련도순으로 몇 년 전 기사까지 섞여 온다
+# (2026-12 점검: 48시간 이내 기사 43%). 격일 발행이므로 기본 2일로 제한한다. 빈 값이면 제한 없음.
+RSS_WHEN = os.getenv("RSS_WHEN", "2d").strip()
+
+
+def _with_when(url: str, when: str) -> str:
+    if not when or "news.google.com/rss/search" not in url or "when:" in url:
+        return url
+    base, _, query = url.partition("?")
+    parts = query.split("&")
+    for i, part in enumerate(parts):
+        if part.startswith("q="):
+            parts[i] = f"{part}+when:{when}"
+            return f"{base}?{'&'.join(parts)}"
+    return url
+
+
+RSS_SOURCES = [{**src, "url": _with_when(src["url"], RSS_WHEN)} for src in RSS_SOURCES]
+
 NEWSLETTER_TITLE = "🚀 DAILY WORLD – AI & Tech 일일 요약"
 AFFILIATE_AD_TEXT = "🔥 오늘만 50% 할인! 최고의 생산성 도구 구경하기"
 AFFILIATE_LINK = "https://your-affiliate-link.com"

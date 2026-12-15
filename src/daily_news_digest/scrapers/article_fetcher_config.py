@@ -65,5 +65,9 @@ class ArticleFetcherConfig:
     headless: bool = _env_bool("ARTICLE_FETCH_HEADLESS", True)
     log_candidates: bool = _env_bool("ARTICLE_FETCH_LOG_CANDIDATES", True)
     google_news_referer: str = "https://news.google.com/"
+    # 429 응답 시 재시도 간격(초). Retry-After 헤더가 있으면 그 값을 따른다.
+    rate_limit_retry_delays_sec: Tuple[float, ...] = (8.0, 20.0)
+    # 한 실행에서 429 대기에 쓰는 최대 시간(초). 넘으면 재시도 없이 실패 처리하고 보충 후보로 넘긴다.
+    rate_limit_total_budget_sec: float = float(_env_int("ARTICLE_FETCH_RATE_LIMIT_BUDGET_SEC", 120))
     block_resource_types: Tuple[str, ...] = ("image", "media", "font", "stylesheet")
     user_agents: Tuple[str, ...] = field(default_factory=lambda: DEFAULT_USER_AGENTS)

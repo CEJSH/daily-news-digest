@@ -1,34 +1,33 @@
 {
-  "date": "2026-10-16",
+  "date": "2026-12-15",
   "selectionCriteria": "① 내일도 영향이 남는 이슈 ② 과도한 감정 소모 제외 ③ 어제와 중복되는 뉴스 제외",
   "editorNote": "이 뉴스는 클릭 수가 아니라 오늘 이후에도 남는 정보만 기준으로 편집했습니다.",
   "question": "정보를 덜 보는 것이 오히려 더 똑똑한 소비일까?",
-  "lastUpdatedAt": "2026-10-16T09:36:20.106987+09:00",
+  "lastUpdatedAt": "2026-12-15T10:30:20.533092+09:00",
   "items": [
     {
-      "id": "2026-10-16_1",
-      "date": "2026-10-16",
-      "category": "기술",
-      "title": "은행부터 코인거래소까지 ‘금융권 AI 해킹’…최소 10만건 개인정보 유출",
+      "id": "2026-12-15_1",
+      "date": "2026-12-15",
+      "category": "산업",
+      "title": "미중 정상회담 앞두고 중국, 미국의 양자컴퓨팅 및 첨단 반도체 수출통제에 반발",
       "summary": [
-        "AI 에이전트를 활용한 해킹으로 국내 금융사 16곳에서 약 10만건의 개인정보가 유출되었습니다.",
-        "금융당국 점검 결과 130개 금융사에서 최신 보안패치 미적용 등 보안 관리 미흡 사항이 확인되었습니다.",
-        "금융위는 전산시스템 전수 점검 및 공동 AI 보안관제 시스템 구축 등 대응책을 추진하기로 했습니다."
+        "미국이 양자 컴퓨팅과 첨단 반도체 관련 기술을 수출 허가 대상으로 지정했습니다.",
+        "중국 상무부는 시장 질서를 파괴하는 조치라며 필요한 대응을 취하겠다고 밝혔습니다."
       ],
-      "whyImportant": "국내 주요 금융권 전반에 걸친 대규모 개인정보 유출 및 보안 관리 부실이 확인됨에 따라 금융권 전반의 보안 규제와 시스템 강화가 불가피해졌습니다.",
-      "importanceRationale": "근거: 국내 금융사 16곳에서 약 10만건의 개인정보 유출이 발생하고 130개 금융사의 보안 미흡이 점검을 통해 확인되었습니다.",
+      "whyImportant": "미국과 중국의 첨단 기술 수출 통제 갈등이 양자 컴퓨팅 및 반도체 공급망 전반으로 확대되고 있습니다.",
+      "importanceRationale": "근거: 미국 상무부가 11일 양자 컴퓨팅 및 첨단 반도체 품목의 수출 통제를 공식 지정함에 따라 국가 간 공급망 영향이 가시화되었습니다.",
       "impactSignals": [
         {
-          "label": "security",
-          "evidence": "인공지능(AI) 에이전트를 활용한 것으로 추정되는 해킹 공격으로 국내 금융사 16곳에서 정보 유출 사고가 발생한 것으로 나타났다."
+          "label": "policy",
+          "evidence": "그러면서 대변인은 \"중국은 미국의 새로운 규정의 영향을 심도 있게 평가할 것이고, 동시에 미국이 잘못된 처사를 바로잡을 것을 촉구한다\"며 \"필요한 조치를 취해 자기 정당한 권익을 굳게 수호할 것\"이라고 덧붙였다."
         }
       ],
-      "dedupeKey": "10만건-개인정보-금융권-유출-은행-최소-코인거래소-해킹",
-      "clusterKey": "코인거래소/금융권/해킹",
+      "dedupeKey": "미국-미중-수출통제-앞두고-양자컴퓨팅-정상회담-중국-첨단",
+      "clusterKey": "미중_제재/앞두고/관세",
       "matchedTo": null,
-      "sourceName": "한겨레",
-      "sourceUrl": "https://www.hani.co.kr/arti/economy/finance/1282373.html",
-      "publishedAt": "2026-10-14T11:32:00+00:00",
+      "sourceName": "연합",
+      "sourceUrl": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1454057",
+      "publishedAt": "2026-12-14T14:13:23+00:00",
       "readTimeSec": 10,
       "status": "kept",
       "importance": 4,
@@ -37,36 +36,32 @@
       "isBriefing": false
     },
     {
-      "id": "2026-10-16_2",
-      "date": "2026-10-16",
-      "category": "기술",
-      "title": "TSMC, AI 붐에 힘입어 6분기 연속 최고 이익 기록 및 예상치 상회",
+      "id": "2026-12-15_2",
+      "date": "2026-12-15",
+      "category": "에너지",
+      "title": "텍사스 데이터센터, 전력 수요 3배 증가 및 아스틴 크기 토지 차지 전망",
       "summary": [
-        "TSMC의 3분기 순이익이 전년 대비 68.7% 증가하며 6분기 연속 최고치를 달성했습니다.",
-        "4분기 매출은 최대 543억 달러로 전망되며 2026~2028년 설비투자가 대폭 확대될 예정입니다."
+        "텍사스 전력망 감사 결과 데이터센터 신청 수요가 2032년까지 184GW에 달하는 것으로 집계되었습니다.",
+        "실제 건축 불확실성이 크지만 향후 전력 가격 상승과 건설 비용 인상 압력이 예상됩니다."
       ],
-      "whyImportant": "글로벌 AI 반도체 수요가 공급을 지속적으로 초과함에 따라 TSMC의 설비투자 확대 및 실적 호조가 전체 반도체 공급망 성장세를 견인하고 있습니다.",
-      "importanceRationale": "근거: TSMC가 3분기 7631억 대만달러의 순이익을 기록하고 2026~2028년 설비투자를 대폭 상향한다고 명시되어 있습니다.",
+      "whyImportant": "데이터센터의 폭발적인 전력 신청 급증이 전력망 과부하, 전력 요금 인상, 타 산업 건설 비용 상승 등 장기적인 인프라 및 경제적 여파를 초래할 수 있습니다.",
+      "importanceRationale": "근거: 2032년까지 184GW 전력 수요 및 4조 달러 규모의 설비 투자 계획 등 구체적 수치와 영향을 명시하고 있습니다.",
       "impactSignals": [
         {
           "label": "market-demand",
-          "evidence": "TSMC's stronger-than-expected results and upgraded full-year revenue outlook underscore how demand for advanced chips continues to outpace its production capacity, with the company's elevated capital spending reflecting confidence in sustained growth over the coming years, Sravan Kundojjala, an analyst at SemiAnalysis, told CNBC via email."
-        },
-        {
-          "label": "earnings",
-          "evidence": "TSMC forecast fourth-quarter revenue between $52.3 billion and $54.3 billion, representing a 14% sequential increase and a 58% jump from a year earlier at the midpoint of its guidance range, according to the company's earnings call."
+          "evidence": "The planned data centers expect total peak demand of 184 gigawatts by 2032, according to an audit conducted by the Electric Reliability Council of Texas and the state Public Utility Commission."
         },
         {
           "label": "capex",
-          "evidence": "TSMC also said it had completed construction of its second fab in Arizona and is installing equipment, with mass production expected to begin in the third quarter of 2027, slightly ahead of its previous schedule."
+          "evidence": "The data centers are planning about $4 trillion of capital investment in Texas."
         }
       ],
-      "dedupeKey": "tsmc-기록-붐에-연속-예상치-이익-최고-힘입어",
-      "clusterKey": "실적/붐에",
+      "dedupeKey": "3배-데이터센터-수요-아스틴-전력-증가-크기-텍사스",
+      "clusterKey": "에너지/텍사스",
       "matchedTo": null,
       "sourceName": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/10/15/tsmc-third-quarter-profit-global-ai-.html",
-      "publishedAt": "2026-10-15T05:37:31+00:00",
+      "sourceUrl": "https://www.cnbc.com/2026/12/14/texas-ai-articial-intelligence-data-center-electric-grid-demand.html",
+      "publishedAt": "2026-12-14T18:41:25+00:00",
       "readTimeSec": 10,
       "status": "kept",
       "importance": 4,
@@ -75,62 +70,31 @@
       "isBriefing": false
     },
     {
-      "id": "2026-10-16_3",
-      "date": "2026-10-16",
-      "category": "금융",
-      "title": "휴젤, 미국 판매체제 전환으로 3분기 실적 부진 전망에 목표주가 하향",
+      "id": "2026-12-15_3",
+      "date": "2026-12-15",
+      "category": "정책",
+      "title": "민주당, 온라인 입당 원칙화 및 이중당적 방지 정당법 개정 추진",
       "summary": [
-        "휴젤이 미국 유통망을 판매대행 체제로 전환하는 과정에서 재고 바이백과 일회성 비용이 발생했습니다.",
-        "이에 따라 3분기 영업이익이 전년 동기 대비 41.1% 감소한 279억 원을 기록할 것으로 추정됩니다."
+        "더불어민주당은 비자발적 입당을 막기 위해 본인 확인 절차를 강화하는 당규 개정을 완료했습니다.",
+        "사망자 당적 보유 및 이중 당적 방지를 위해 정당법 개정도 국회 차원에서 추진할 계획입니다."
       ],
-      "whyImportant": "미국 시장 직판 체제 구축을 위한 일시적 재고 환입과 비용 증가는 단기 실적 압박으로 작용하나, 중장기 수익성 개선 여부를 결정짓는 주요 구조적 변화입니다.",
-      "importanceRationale": "근거: 3분기 영업이익이 전년 동기 대비 41.1% 감소한 279억 원으로 추정되며 미국 유통망 개편 수치가 명시되었습니다.",
+      "whyImportant": "정당 입당 절차 강화와 정당법 개정 추진은 향후 당원 관리 시스템과 정당 운영 체계의 법적·제도적 투명성을 높이는 데 기여합니다.",
+      "importanceRationale": "근거: 연락처나 거주지가 불명확한 당원 40만 명에 대해 1월부터 당원 정비 작업을 실시하고 정당법 개정을 추진합니다.",
       "impactSignals": [
         {
-          "label": "earnings",
-          "evidence": "휴젤은 3분기 매출 1042억원, 영업이익 279억원의 실적을 기록했을 것이라고 현대차증권은 추정했다."
+          "label": "policy",
+          "evidence": "사망자의 당적 보유와 이중 당적 문제를 해결하기 위해 국회 행정안전위원회 차원의 정당법 개정도 추진한다."
         }
       ],
-      "dedupeKey": "목표주-미국-부진-실적-전환-판매체제-하향-휴젤",
-      "clusterKey": "실적/휴젤",
+      "dedupeKey": "개정-민주당-방지-온라인-원칙화-이중당적-입당-정당법",
+      "clusterKey": "민주당/온라인/입당",
       "matchedTo": null,
-      "sourceName": "한국경제",
-      "sourceUrl": "https://www.hankyung.com/article/2026101653636",
-      "publishedAt": "2026-10-15T23:05:06+00:00",
+      "sourceName": "연합",
+      "sourceUrl": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1453929",
+      "publishedAt": "2026-12-14T06:50:26+00:00",
       "readTimeSec": 10,
       "status": "kept",
       "importance": 3,
-      "qualityLabel": "ok",
-      "qualityReason": "정보성 기사",
-      "isBriefing": false
-    },
-    {
-      "id": "2026-10-16_4",
-      "date": "2026-10-16",
-      "category": "에너지",
-      "title": "전력 수요 급증으로 동남아 원전 시장 확대",
-      "summary": [
-        "아세안 전력 수요는 2030년까지 연평균 5.4% 증가할 전망입니다.",
-        "베트남, 필리핀, 인도네시아 등 동남아 국가들이 원전 도입을 추진합니다.",
-        "한국전력과 한수원 등 글로벌 기업들이 시장 선점에 나서고 있습니다."
-      ],
-      "whyImportant": "산업화와 데이터센터 신설로 인한 동남아의 전력 수요 급증은 글로벌 원전 수주 시장의 새로운 기회가 될 수 있습니다.",
-      "importanceRationale": "근거: IEA가 아세안 전력 수요 연평균 5.4% 증가를 전망하고 베트남이 2035년까지 최대 6.4GW 원전 가동을 추진하고 있습니다.",
-      "impactSignals": [
-        {
-          "label": "market-demand",
-          "evidence": "국제에너지기구(IEA)는 지난 6일 아세안(동남아국가연합) 국가의 전력 수요가 올해부터 2030년까지 연평균 5.4% 커질 것으로 전망했다."
-        }
-      ],
-      "dedupeKey": "동남아-수요-시장-원전-인도네시아-전력-한수원-확대",
-      "clusterKey": "에너지/동남아",
-      "matchedTo": null,
-      "sourceName": "한국경제",
-      "sourceUrl": "https://www.hankyung.com/article/2026101547581",
-      "publishedAt": "2026-10-15T08:31:18+00:00",
-      "readTimeSec": 10,
-      "status": "kept",
-      "importance": 4,
       "qualityLabel": "ok",
       "qualityReason": "정보성 기사",
       "isBriefing": false

@@ -137,6 +137,7 @@ def enrich_item_with_ai(item: dict) -> dict:
     quality_tags = _normalize_quality_tags(payload.get("quality_tags"))
     category_label = _normalize_category_label(payload.get("category_label") or payload.get("category"))
 
+    llm_low_quality = quality_label == "low_quality"
     quality_label, quality_reason, quality_tags = _apply_quality_guardrails(
         quality_label=quality_label,
         quality_reason=quality_reason,
@@ -159,5 +160,7 @@ def enrich_item_with_ai(item: dict) -> dict:
         "quality_label": quality_label,
         "quality_reason": quality_reason,
         "quality_tags": quality_tags,
+        # low_quality 판정 주체: "llm"(모델이 직접) / "rule"(코드 가드레일) / ""(정상)
+        "quality_by": "llm" if llm_low_quality else ("rule" if quality_label == "low_quality" else ""),
         "category_label": category_label,
     }

@@ -581,6 +581,11 @@ class ArticleFetcher:
                         final_url = resp2.url or canonical
                         status = resp2.status
                         html = resp2.html or ""
+                        # canonical 이 언론사 기사 페이지로 열렸으면 그대로 사용한다.
+                        # 이 페이지의 링크를 다시 후보로 따라가면 메뉴/광고/다른 기사로 빠진다.
+                        if not is_google_news(final_url) and not is_probably_non_article_url(final_url):
+                            notes.append("google_news_canonical_used")
+                            return final_url, status, html, len(html)
                     else:
                         notes.append(f"canonical_non_text:{reason2}")
                 else:

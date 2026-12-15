@@ -1275,6 +1275,8 @@ def export_daily_digest_json(
         # 요약(LLM 호출) 이후 버려진 항목: 비용을 쓰고 발행하지 못한 사유
         "postAiDropReasons": {},
         "postAiDropDetails": {},
+        # 버려진 항목별 진단: 본문 길이, 판정 주체(llm/rule), 출처
+        "postAiDropSamples": [],
         "impactLabels": {},
         "sources": {},
         "categories": {},
@@ -1284,7 +1286,9 @@ def export_daily_digest_json(
     out_index = 0
     kept_dedupe_keys: set[str] = set()
 
-    def _record_post_ai_drop(reason: str, detail: str = "") -> None:
+    def _record_post_ai_drop(
+        reason: str, detail: str = "", item: dict | None = None, by: str = ""
+    ) -> None:
         label = reason or "dropped"
         if label.startswith("ai_low_quality"):
             label = "ai_low_quality"
@@ -1294,6 +1298,17 @@ def export_daily_digest_json(
             details = metrics["postAiDropDetails"].setdefault(label, {})
             key = detail[:60]
             details[key] = details.get(key, 0) + 1
+        if item is not None:
+            metrics["postAiDropSamples"].append(
+                {
+                    "reason": label,
+                    "detail": detail[:60],
+                    "by": by,
+                    "textLen": len((item.get("fullText") or "").strip()),
+                    "source": (item.get("source") or "")[:30],
+                    "title": (item.get("title") or "")[:60],
+                }
+            )
     for item in top_items[:TOP_LIMIT]:
         metrics["total_in"] += 1
         title = (item.get("title") or "").strip()
@@ -1484,7 +1499,12 @@ def export_daily_digest_json(
         if status_value == "dropped":
             if ai_used:
                 reason = drop_reason or ("low_quality" if quality_label == "low_quality" else "dropped")
-                _record_post_ai_drop(reason, quality_reason if "low_quality" in reason else "")
+                _record_post_ai_drop(
+                    reason,
+                    quality_reason if "low_quality" in reason else "",
+                    item,
+                    by=str(ai_result.get("quality_by") or ""),
+                )
             continue
         if status_value in {"kept", "published"}:
             key = clean_text(dedupe_key)
@@ -1495,7 +1515,7 @@ def export_daily_digest_json(
                         f"id={item.get('itemId') or ''} key={key[:80]} title={(title or '')[:60]}"
                     )
                     if ai_used:
-                        _record_post_ai_drop("duplicate_dedupe_key")
+                        _record_post_ai_drop("duplicate_dedupe_key", "", item)
                     continue
                 kept_dedupe_keys.add(key)
 
@@ -1545,7 +1565,7 @@ def export_daily_digest_json(
         if out_item.get("status") == "dropped":
             if ai_used:
                 remaining = log_entry.get("remaining_errors") if isinstance(log_entry, dict) else None
-                _record_post_ai_drop("validation", ",".join(str(e) for e in (remaining or [])[:2]))
+                _record_post_ai_drop("validation", ",".join(str(e) for e in (remaining or [])[:2]), item)
             continue
         if int(out_item.get("importance") or 0) >= 3 and not out_item.get("impactSignals"):
             out_item["importance"] = 2

@@ -95,11 +95,8 @@ from daily_news_digest.utils import (
     trim_title_noise,
 )
 
-try:
-    from daily_news_digest.processing.ai_enricher import enrich_item_with_ai, get_embedding
-except Exception:  # pragma: no cover - optional dependency
-    enrich_item_with_ai = None
-    get_embedding = None
+from daily_news_digest.processing.ai_enricher import enrich_item_with_ai
+from daily_news_digest.processing.llm_client import get_embedding
 
 try:
     from daily_news_digest.scrapers.article_fetcher import fetch_article_text

@@ -178,7 +178,9 @@ def _resolve_limit(
 # 환경변수 기반 설정
 # ==========================================
 
-AI_IMPORTANCE_ENABLED = os.getenv("AI_IMPORTANCE_ENABLED", "1") == "1"
+# 파이프라인 앞단 AI(후보 전체 중요도 평가·임베딩 중복 제거)는 비용 때문에 기본 비활성.
+# 요약은 발행 단계(export)에서 최종 후보에만 수행한다. 필요 시 환경변수로 켠다.
+AI_IMPORTANCE_ENABLED = os.getenv("AI_IMPORTANCE_ENABLED", "0") == "1"
 AI_AUTO_TUNE = os.getenv("AI_AUTO_TUNE", "1") == "1"
 _DEFAULT_AI_IMPORTANCE_MAX = 200
 _DEFAULT_AI_SEMANTIC_MAX = 50
@@ -191,7 +193,7 @@ AI_IMPORTANCE_MAX_ITEMS = _resolve_limit(
 )
 AI_IMPORTANCE_WEIGHT = float(os.getenv("AI_IMPORTANCE_WEIGHT", "1.0"))
 AI_QUALITY_ENABLED = os.getenv("AI_QUALITY_ENABLED", "1") == "1"
-AI_SEMANTIC_DEDUPE_ENABLED = os.getenv("AI_SEMANTIC_DEDUPE_ENABLED", "1") == "1"
+AI_SEMANTIC_DEDUPE_ENABLED = os.getenv("AI_SEMANTIC_DEDUPE_ENABLED", "0") == "1"
 AI_SEMANTIC_DEDUPE_MAX_ITEMS = _resolve_limit(
     "AI_SEMANTIC_DEDUPE_MAX_ITEMS",
     _DEFAULT_AI_SEMANTIC_MAX,

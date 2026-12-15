@@ -16,6 +16,8 @@ REQUIRED = [
     "clickbait", "promo", "opinion", "event", "report", "entertainment", "crime", "local", "emotion",
     # 코드/검증기가 기대하는 고정 문구
     "low_quality", "정보 부족", "근거:", "ImpactSignalCandidates", "~입니다/~합니다",
+    # 범위·한정어 보존 규칙 (과장·일반화 방지)
+    "일부", "Faithfulness",
 ]
 
 
@@ -26,4 +28,4 @@ def test_prompt_keeps_required_tokens(token: str) -> None:
 
 def test_prompt_stays_compact() -> None:
     # 매 호출 반복 전송되는 비용 — 무심코 다시 커지지 않도록
-    assert len(SYSTEM_PROMPT) <= 5500
+    assert len(SYSTEM_PROMPT) <= 6000

@@ -615,24 +615,6 @@ def _summary_redundant_or_title_like(lines: list[str], title: str) -> bool:
     return False
 
 
-def _is_low_info_summary(lines: list[str]) -> bool:
-    if not lines:
-        return True
-    cleaned_lines = [clean_text(x) for x in lines if clean_text(x)]
-    if not cleaned_lines:
-        return True
-    summary_text = " ".join(cleaned_lines)
-    if _contains_any(summary_text, _GENERIC_SUMMARY_PHRASES):
-        return True
-    if len(set(cleaned_lines)) < len(cleaned_lines):
-        return True
-    if len(cleaned_lines) == 1:
-        return len(summary_text) < 80
-    if len(summary_text) < 80:
-        return True
-    return False
-
-
 def _is_low_info_why(why: str, title: str, summary_lines: list[str]) -> bool:
     why_clean = clean_text(why or "")
     if not why_clean or len(why_clean) < 20:
@@ -653,6 +635,31 @@ def _is_low_info_why(why: str, title: str, summary_lines: list[str]) -> bool:
     return False
 
 
+def _quality_rule_warnings(title: str, summary_lines: list[str], why_important: str) -> list[str]:
+    """요약 결과에 대한 코드 규칙 점검. 결과는 경고로만 기록하고 기사를 버리지 않는다.
+
+    예전에는 이 규칙이 LLM이 정상으로 판정한 기사도 "정보 부족"/"요약 중복"으로 버렸다
+    (2026-12-15 실행: "정보 부족" 탈락 5건 모두 규칙 판정, 본문 583~10,339자 정상 기사).
+    """
+    warnings: list[str] = []
+    cleaned = [clean_text(x) for x in (summary_lines or []) if clean_text(x)]
+    summary_text = " ".join(cleaned)
+    if _summary_redundant_or_title_like(cleaned, title):
+        warnings.append("summary_redundant")
+    for phrase in _GENERIC_SUMMARY_PHRASES:
+        if phrase in summary_text.lower():
+            warnings.append(f"summary_generic:{phrase}")
+            break
+    if len(summary_text) < 80:
+        warnings.append("summary_short")
+    why_clean = clean_text(why_important or "")
+    if len(why_clean) < 20:
+        warnings.append("why_short")
+    elif _is_low_info_why(why_clean, title, cleaned):
+        warnings.append("why_weak")
+    return warnings
+
+
 def _apply_quality_guardrails(
     *,
     quality_label: str,
@@ -662,6 +669,8 @@ def _apply_quality_guardrails(
     summary_lines: list[str],
     why_important: str,
 ) -> tuple[str, str, list[str]]:
+    """LLM 판정을 정리한다. LLM 이 붙인 품질 태그(홍보성 등)는 low_quality 로 반영하고,
+    요약 문구에 대한 코드 규칙은 판정을 바꾸지 않는다 (_quality_rule_warnings 참고)."""
     label = quality_label or "ok"
     reason = quality_reason or ""
 
@@ -669,10 +678,6 @@ def _apply_quality_guardrails(
         for tag in quality_tags:
             if tag in _QUALITY_TAG_REASON:
                 return "low_quality", _QUALITY_TAG_REASON[tag], quality_tags
-        if _summary_redundant_or_title_like(summary_lines, title):
-            return "low_quality", "요약 중복", quality_tags
-        if _is_low_info_summary(summary_lines) or _is_low_info_why(why_important, title, summary_lines):
-            return "low_quality", "정보 부족", quality_tags
 
     if label == "low_quality" and not reason:
         for tag in quality_tags:

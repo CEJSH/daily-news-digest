@@ -1,108 +1,69 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "selectionCriteria": "① 내일도 영향이 남는 이슈 ② 과도한 감정 소모 제외 ③ 어제와 중복되는 뉴스 제외",
   "editorNote": "이 뉴스는 클릭 수가 아니라 오늘 이후에도 남는 정보만 기준으로 편집했습니다.",
   "question": "정보를 덜 보는 것이 오히려 더 똑똑한 소비일까?",
-  "lastUpdatedAt": "2026-12-16T18:58:53.454793+09:00",
+  "lastUpdatedAt": "2026-12-18T10:40:47.165267+09:00",
   "items": [
     {
-      "id": "2026-12-16_1",
-      "date": "2026-12-16",
+      "id": "2026-12-18_1",
+      "date": "2026-12-18",
       "category": "산업",
-      "title": "엔비디아 칩 위협하는 중국 희토류… 미중 정상 간 수출통제 논의 주목",
+      "title": "미 상무장관 \"국가안보에 미온적이지 않다\"…대중 수출통제 부실 비판 반박",
       "summary": [
-        "중국의 희토류 수출 통제로 이트륨 등의 해외 시장가가 중국 내수 가격의 최대 100배 이상 치솟았습니다.",
-        "디스프로슘 공급 차질로 일본 무라타의 부품 생산과 엔비디아 AI 반도체 생산에 영향 가능성이 제기됩니다.",
-        "미국은 1월 시행 예정인 중국의 추가 희토류 수출 통제를 연기하도록 설득을 추진 중입니다."
+        "미 상무장관은 청문회에서 바이든 행정부 시절보다 대중국 반도체 수출통제를 더욱 강화했다고 주장했습니다.",
+        "수출통제 위반 벌금 부과액은 2024년 1천600만 달러에서 지난해 3억2천400만 달러로 20배 증가했다고 밝혔습니다.",
+        "중국과의 기술 경쟁에서 승리하되 경쟁이 갈등으로 번져서는 안 된다는 입장을 덧붙였습니다."
       ],
-      "whyImportant": "중국의 희토류 독점 지배력과 수출 통제가 글로벌 AI 반도체 및 첨단 부품 공급망 전반의 차질로 이어질 수 있습니다.",
-      "importanceRationale": "근거: 전 세계 디스프로슘과 터븀 생산량의 98% 이상을 중국이 차지하는 가운데 내년 1월 추가 수출통제 시행이 예정되어 있습니다.",
+      "whyImportant": "미국의 대중국 첨단 반도체 수출통제 및 집행 강화 기조가 지속됨에 따라 글로벌 반도체 공급망과 관련 기업들의 규제 준수 부담이 지속될 수 있습니다.",
+      "importanceRationale": "근거: 미 상무부의 대중국 수출통제 강화 주장 및 벌금 부과액 20배 증가(3억2천400만달러) 등 구체적인 집행 수치가 명시되었습니다.",
       "impactSignals": [
         {
           "label": "sanctions",
-          "evidence": "일부 희토류 시장가, 中내수의 100배 넘어…엔비디아 AI칩 공급망도 위협 中 추가 수출통제 내년 1월 시행 예정…美, 유예기간 재연장 추진 (워싱턴=연합뉴스) 이유미 특파원 = 중국의 희토류 수출 통제로 서방 국가들의 공급난이 심화하고 첨단 인공지능(AI) 반도체 생산마저 위협받으면서 이번 미중 정상 간 회동을 계기로 희토류 문제의 돌파구가 마련될지 주목된다."
-        },
-        {
-          "label": "market-demand",
-          "evidence": "뉴욕타임스(NYT)는 14일(현지시간) 중국의 엄격한 희토류 수출 통제로 주요 선진국에서 희토류 가격이 치솟고 재고가 고갈되는 등 AI 산업 성장에 필수적인 소재의 공급이 위협받고 있다고 보도했다."
-        },
-        {
-          "label": "policy",
-          "evidence": "NYT는 중국이 희토류 공급망에 대한 압도적인 지배력을 지렛대로 삼아 미국의 대중 관세와 첨단 반도체 수출 규제 등에서 양보를 끌어낼 수 있다고 분석했다."
+          "evidence": "러트닉 장관은 대중국 수출통제와 관련, 상무부가 지난해 5월과 지난달 관련 규정을 강화했다면서 \"바이든 행정부에서 마련된 규정보다 훨씬 강력하고 포괄적\"이라고 주장했다."
         }
       ],
-      "dedupeKey": "미중-수출통제-엔비디아-위협-정상-주목-중국-희토류",
-      "clusterKey": "미중_제재/엔비디아",
+      "dedupeKey": "1천600-국가안보-대중-미온적이지-부실-상무장관-수출통제-않다",
+      "clusterKey": "법집행/상무장관/제재",
       "matchedTo": null,
       "sourceName": "연합뉴스",
-      "sourceUrl": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1454063",
-      "publishedAt": "2026-12-14T15:51:30+00:00",
+      "sourceUrl": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1455854",
+      "publishedAt": "2026-12-17T14:34:50+00:00",
       "readTimeSec": 10,
       "status": "kept",
-      "importance": 4,
+      "importance": 3,
       "qualityLabel": "ok",
       "qualityReason": "정보성 기사",
       "isBriefing": false
     },
     {
-      "id": "2026-12-16_2",
-      "date": "2026-12-16",
-      "category": "에너지",
-      "title": "정부, 2040년 석탄발전 60기 폐지…최대 9기는 안보 전원 유지",
+      "id": "2026-12-18_2",
+      "date": "2026-12-18",
+      "category": "경제",
+      "title": "메흐멧 오즈 CMS 청장, 윤리적 매각 시한 미준수 및 정부 지원금 발표 당일 병원 채권 매각",
       "summary": [
-        "정부는 2040년까지 석탄발전소 60기를 단계적으로 폐지하기로 발표했습니다.",
-        "반도체 전력 수요에 대응해 일부는 LNG 발전소로 전환하고 최대 9기는 안보 전원으로 유지합니다.",
-        "발전소 폐지 지역 및 노동자를 위해 전력계통 우선권, 세제 혜택, 재취업 교육을 지원합니다."
+        "메흐멧 오즈 CMS 청장이 주식 매각 윤리 시한을 15개월 이상 넘겨 이행했습니다.",
+        "오아하주에 9,200만 달러 지원을 발표한 당일에 해당 지역 병원 채권을 매각했습니다.",
+        "미신고 거래와 당국의 승인 없는 주식 매수 정황도 재산 공개 서류에서 확인되었습니다."
       ],
-      "whyImportant": "국가 전력망의 탈석탄 전환과 함께 반도체 등 첨단 산업의 전력 수급 및 안보 대책 체계를 정립하는 중요한 정책적 기준이 됩니다.",
-      "importanceRationale": "근거: 정부가 2040년까지 국내 석탄발전소 60기 폐지 및 최대 9기 안보 전원 유지 로드맵을 공식 발표했습니다.",
+      "whyImportant": "미국 연방 보건당국의 최고 책임자가 윤리 규정을 위반하고 이해충돌 우려가 있는 금융 거래를 수행함으로써 정부 기관의 신뢰성과 공직 윤리 검증 체계에 문제를 제기합니다.",
+      "importanceRationale": "근거: 9,200만 달러 규모의 연방 보건 지원금 발표 당일 병원 채권 매각 및 15개월 이상의 매각 지연 등 명확한 액수와 기간이 서류로 확인되었습니다.",
       "impactSignals": [
         {
           "label": "policy",
-          "evidence": "정부는 16일 서울 마포구 한국중부발전 서울발전본부에서 '석탄발전 폐지 지원 임시위원회'를 열고 이 같은 내용을 담은 '석탄발전 폐지·지원 로드맵'을 발표했다."
-        }
-      ],
-      "dedupeKey": "60기-9기-석탄발전-안보-전원-정부-최대-폐지",
-      "clusterKey": "고용/석탄발전",
-      "matchedTo": null,
-      "sourceName": "한국경제",
-      "sourceUrl": "https://www.hankyung.com/article/2026121637667",
-      "publishedAt": "2026-12-16T05:22:12+00:00",
-      "readTimeSec": 10,
-      "status": "kept",
-      "importance": 4,
-      "qualityLabel": "ok",
-      "qualityReason": "정보성 기사",
-      "isBriefing": false
-    },
-    {
-      "id": "2026-12-16_3",
-      "date": "2026-12-16",
-      "category": "에너지",
-      "title": "텍사스 데이터 센터, 전력망 수요 3배 증가 및 오스틴 크기 부지 차지 가능성",
-      "summary": [
-        "텍사스 데이터 센터 계획은 2032년까지 총 184기기와트의 전력 수요를 예상하고 있습니다.",
-        "모든 데이터 센터 연결 시 텍사스 전력망 소비량이 기존의 3배로 증가할 수 있습니다.",
-        "해당 프로젝트들은 약 4조 달러 규모의 자본 투자를 계획하고 있습니다."
-      ],
-      "whyImportant": "데이터 센터 전력 수요 급증은 텍사스 전력망 부담과 전기요금 상승 압력을 유발하고 지역 건설 비용에도 직간접적 영향을 미칩니다.",
-      "importanceRationale": "근거: 2032년까지 184GW 수요 예상 및 4조 달러 규모 자본 투자 계획 등 명확한 수치와 전력망 영향 범위가 제시되어 있습니다.",
-      "impactSignals": [
-        {
-          "label": "market-demand",
-          "evidence": "The planned data centers expect total peak demand of 184 gigawatts by 2032, according to an audit conducted by the Electric Reliability Council of Texas and the state Public Utility Commission."
+          "evidence": "Oz, a former television personality who was confirmed by the Senate in April 2025, pledged in his ethics agreement in February 2025 to divest his interests in dozens of companies, including JPMorgan, UnitedHealth Group and HCA Healthcare, within 90 days of his confirmation."
         },
         {
-          "label": "capex",
-          "evidence": "The data centers are planning about $4 trillion of capital investment in Texas."
+          "label": "earnings",
+          "evidence": "16, 2025, he sold his holdings in Ohio hospital revenue bonds, valued at between $15,001 and $50,000 at the end of 2025."
         }
       ],
-      "dedupeKey": "3배-데이터-센터-수요-오스틴-전력망-증가-텍사스",
-      "clusterKey": "투자/에너지/텍사스",
+      "dedupeKey": "cms-매각-메흐멧-병원-오즈-윤리적-정부-청장",
+      "clusterKey": "인수합병/금융/메흐멧",
       "matchedTo": null,
       "sourceName": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/14/texas-ai-articial-intelligence-data-center-electric-grid-demand.html",
-      "publishedAt": "2026-12-14T18:41:25+00:00",
+      "sourceUrl": "https://www.cnbc.com/2026/12/16/dr-mehmet-oz-trump-medicare-jpmorgan-stock-ethics-disclosure.html",
+      "publishedAt": "2026-12-16T21:29:28+00:00",
       "readTimeSec": 10,
       "status": "kept",
       "importance": 3,
@@ -111,91 +72,68 @@
       "isBriefing": false
     },
     {
-      "id": "2026-12-16_4",
-      "date": "2026-12-16",
-      "category": "국제",
-      "title": "건보공단, 약가협상 국제표준 16년 연속 유지…공정성·전문성 강화",
+      "id": "2026-12-18_3",
+      "date": "2026-12-18",
+      "category": "금융",
+      "title": "MLB·선수노조, 두 번째 만남에도 소득 없어…셧다운 장기화 전망",
       "summary": [
-        "국민건강보험공단이 약가협상체계 품질경영시스템(ISO9001) 갱신심사에서 최종 적합 판정을 받았습니다.",
-        "공단은 지침과 기준을 정비하고 법규 개정사항을 반영하여 약가협상 업무를 표준화했습니다.",
-        "이로써 2011년 최초 인증 이후 16년 연속으로 국제표준 인증을 유지하게 되었습니다."
+        "직장폐쇄 중인 MLB 사무국과 선수노조의 2차 협상이 합의 없이 마무리되었습니다.",
+        "양측은 핵심 쟁점인 샐러리캡 도입 여부를 두고 첨예한 의견 차이를 보이고 있습니다.",
+        "협상 타결이 지연될 경우 스프링캠프와 정규시즌 개막 일정 차질이 우려됩니다."
       ],
-      "whyImportant": "약가협상 절차의 표준화와 공정성 유지는 건강보험 재정 건전성 관리 및 국민 의료비 부담 완화에 지속적인 영향이 있습니다.",
-      "importanceRationale": "근거: 국민건강보험공단이 2011년 최초 인증 이후 16년 연속 ISO9001 인증을 유지했다는 구체적 사실을 명시하고 있습니다.",
-      "impactSignals": [
-        {
-          "label": "policy",
-          "evidence": "공단은 인증 갱신을 위해 내부 교육과 자체 심사를 실시하고 전년도 심사 권고사항을 반영해 약가협상 지침과 업무처리 기준을 정비했다."
-        }
-      ],
-      "dedupeKey": "강화-건보공단-공정성-국민건강보험공단-국제표준-약가협상-연속-전문성",
-      "clusterKey": "건보공단/약가협상/국제표준",
-      "matchedTo": null,
-      "sourceName": "서울경제",
-      "sourceUrl": "https://www.sentv.co.kr/article/view/sentv202612160086",
-      "publishedAt": "2026-12-16T02:13:14+00:00",
-      "readTimeSec": 10,
-      "status": "kept",
-      "importance": 3,
-      "qualityLabel": "ok",
-      "qualityReason": "정보성 기사",
-      "isBriefing": false
-    },
-    {
-      "id": "2026-12-16_5",
-      "date": "2026-12-16",
-      "category": "기술",
-      "title": "TSMC, '삼성 안방' 텍사스에 반도체공장 짓는다",
-      "summary": [
-        "TSMC가 미 텍사스주에 30조 원 규모의 신규 2나노 반도체 공장 건설을 결정했습니다.",
-        "북미 빅테크의 첨단 AI 반도체 주문 증가 대응을 위해 주 정부 보조금 3,500억 원 이상을 받습니다.",
-        "머스크의 반도체 생산 프로젝트 '테라팹'과의 협력 방안도 논의 중인 것으로 알려졌습니다."
-      ],
-      "whyImportant": "세계 최대 파운드리인 TSMC가 경쟁사 파운드리 거점인 텍사스에 첨단 2나노 투자를 결정하면서, 글로벌 빅테크 대상 첨단 반도체 공급망 주도권 경쟁이 더욱 심화될 것으로 보입니다.",
-      "importanceRationale": "근거: TSMC가 미 텍사스주에 226억 달러(약 30조 5,000억 원) 규모의 신규 2나노 공장 건설 결정을 발표했습니다.",
+      "whyImportant": "미국 프로야구 노사 간의 샐러리캡 도입 갈등이 장기화되면서 리그 개막 일정 및 관련 산업 운영 전반에 영향을 줄 가능성이 있습니다.",
+      "importanceRationale": "근거: 메이저리그 2024년 정규시즌 개막 예정일(3월 25일)을 앞두고 노사 간 입장 차이가 이어지고 있습니다.",
       "impactSignals": [
         {
           "label": "capex",
-          "evidence": "세계 1위 파운드리(반도체 수탁생산) 업체 TSMC가 미국 텍사스주에 226억달러(약 30조5000억원) 규모의 반도체 공장을 짓는다."
+          "evidence": "- 카카오톡 앱에서 'jebo23' 친구 추가 - 라인 앱에서 'jebo23' 친구 추가 - jebo23@yna.co.kr ⓒ연합뉴스TV, 무단 전재-재배포, AI 학습 및 활용 금지 - 좋아요 0 - 응원해요 0 - 후속 원해요 0 ADVERTISEMENT 많이 본 뉴스 - 연합뉴스TV - 포털 - 유튜브"
+        },
+        {
+          "label": "policy",
+          "evidence": "메이저리그는 내년 2월 10일 스프링캠프를 시작하고 3월 25일 정규시즌을 개막할 예정이지만, 양측 협상이 마무리되지 않으면 일정 전반이 차질을 빚을 것으로 보입니다."
+        },
+        {
+          "label": "market-demand",
+          "evidence": "재판매 및 DB 금지] 직장폐쇄에 들어간 미국 프로야구 메이저리그와 선수노조가 두 번째 협상 테이블을 차렸지만, 별다른 소득 없이 마무리됐습니다."
         }
       ],
-      "dedupeKey": "30조-500억-tsmc-반도체공장-삼성-안방-짓는다-텍사스",
-      "clusterKey": "반도체/삼성",
+      "dedupeKey": "mlb-만남-번째-선수노조-셧다운-소득-없어-장기화",
+      "clusterKey": "관세/mlb",
+      "matchedTo": null,
+      "sourceName": "연합뉴스",
+      "sourceUrl": "https://www.yonhapnewstv.co.kr/news/AKR2026121809270032h",
+      "publishedAt": "2026-12-18T00:27:00+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 3,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_4",
+      "date": "2026-12-18",
+      "category": "에너지",
+      "title": "AI발 전력수요 급증…원전 늘려 뒷받침해야",
+      "summary": [
+        "원전 공론화위원회가 AI 데이터센터 등에 따른 전력 수요 급증 대응을 위해 2040년 원전 발전 비중을 30~50% 수준으로 제시한 권고안을 정부에 제출했습니다.",
+        "이에 따라 정부는 내년 초 수립 예정인 12차 전력수급기본계획에서 신규 원전 건설을 포함한 원전 확대 방안을 본격적으로 논의할 예정입니다.",
+        "구체적인 신규 원전 건설 규모는 정부가 내년 2월 발표할 최종 전력 수요 전망치에 따라 최종 결정될 전망입니다."
+      ],
+      "whyImportant": "AI 데이터센터와 반도체 클러스터 확대로 급증하는 전력 수요를 충당하기 위해 국가 전력 수급 계획에서 원전 비중 확대 정책이 본격화될 시발점이 됩니다.",
+      "importanceRationale": "근거: 정부가 내년 1월 정부안을 확정하고 2월 초 12차 전력수급기본계획을 최종 발표할 구체적 일정이 제시되어 있습니다.",
+      "impactSignals": [
+        {
+          "label": "market-demand",
+          "evidence": "원전 공론화위원회가 인공지능 데이터센터(AIDC)와 반도체 클러스터 증설로 급증할 전력 수요 해법을 결국 원전에서 찾았다."
+        }
+      ],
+      "dedupeKey": "ai발-공론화위원회-늘려-데이터센터-뒷받침해야-원전-전력수요-정부",
+      "clusterKey": "에너지/ai발",
       "matchedTo": null,
       "sourceName": "한국경제",
-      "sourceUrl": "https://www.hankyung.com/article/2026121646411",
-      "publishedAt": "2026-12-16T09:20:11+00:00",
-      "readTimeSec": 10,
-      "status": "kept",
-      "importance": 4,
-      "qualityLabel": "ok",
-      "qualityReason": "정보성 기사",
-      "isBriefing": false
-    },
-    {
-      "id": "2026-12-16_6",
-      "date": "2026-12-16",
-      "category": "기술",
-      "title": "ASML, 미중 수출규제 갈등에 휘말려…G20서 논의 전망",
-      "summary": [
-        "네덜란드 정부는 G20 정상회의에서 ASML의 구형 장비 판매 및 유지보수까지 제한할 수 있는 미국의 매치법 추진에 반대 입장을 전달할 계획입니다.",
-        "매치법은 ASML의 중국 사업에 직접적 영향을 미칠 수 있으며 회사는 올해 중국 매출 비중을 약 20%로 예상한 바 있습니다.",
-        "미 하원에서 관련 법안이 포함된 국방수권법 처리가 한차례 무산되었으나 규칙위원회를 통한 재검토 가능성이 남아있습니다."
-      ],
-      "whyImportant": "미국의 대중 반도체 장비 수출통제 강화 법안은 ASML의 중국 내 구형 장비 유지보수까지 제한하여 글로벌 반도체 공급망과 장비 시장에 파급효과를 줄 수 있습니다.",
-      "importanceRationale": "근거: ASML의 올해 순매출 중 중국 비중이 약 20%에 달하고, 법안 시행 시 구형 장비 판매 및 기존 장비 유지보수 서비스까지 제한되는 구체적 영향 범위를 포함하고 있습니다.",
-      "impactSignals": [
-        {
-          "label": "earnings",
-          "evidence": "회사는 지난 7월 중국 시장이 올해 전체 순매출의 약 20%를 차지할 것으로 예상한다고 밝힌 바 있다."
-        }
-      ],
-      "dedupeKey": "asml-g20서-갈등-규칙위원회-미중-수출규제-정부-휘말려",
-      "clusterKey": "미중_실적/갈등/정책",
-      "matchedTo": null,
-      "sourceName": "블로터",
-      "sourceUrl": "https://www.bloter.net/news/articleView.html?idxno=681363",
-      "publishedAt": "2026-12-14T18:52:40+00:00",
+      "sourceUrl": "https://www.hankyung.com/article/2026121772071",
+      "publishedAt": "2026-12-17T08:51:19+00:00",
       "readTimeSec": 10,
       "status": "kept",
       "importance": 3,
@@ -204,192 +142,99 @@
       "isBriefing": false
     },
     {
-      "id": "2026-12-16_7",
-      "date": "2026-12-16",
+      "id": "2026-12-18_5",
+      "date": "2026-12-18",
       "category": "에너지",
-      "title": "전력망 호황 속 LS전선, 미국 버지니아에 구리소재 공장 준비",
+      "title": "원전 공론화위 '결론 없는 결론'…신규건설 여부 다시 정부 손에",
       "summary": [
-        "LS전선 자회사 한국미래소재가 미국 버지니아주 체서피크시에 약 35만㎡ 규모의 공장 부지를 매입했습니다.",
-        "LS전선은 약 6억 8900만 달러를 투자해 동선재와 희토류 영구자석 생산시설을 마련할 예정입니다.",
-        "생산된 동선재는 인근 LS그린링크 해저케이블 공장의 원재료로 활용되어 현지 공급망을 강화합니다."
+        "원전 공론화위원회는 2040년 전력 수요가 750TWh 이상일 경우 원전 발전량 비중을 30% 이상 50% 미만으로 계획하라는 조건부 권고안을 발표했습니다.",
+        "구체적인 전력 수요 전망이 확정되지 않은 상태에서 넓은 범위의 권고안이 제시되면서 신규 원전 건설 여부는 다시 정부 결정으로 넘어갔습니다.",
+        "공론화위는 향후 전력 수요와 재생에너지 보급 여건에 변화가 생길 경우 전기본 수립 시마다 원전 비중을 재검토할 것을 권고했습니다."
       ],
-      "whyImportant": "AI 데이터센터 및 전력망 확충에 따라 늘어난 구리 수요에 대응하여, 미국 현지에서 소재 조달부터 해저케이블 완제품 생산까지 연결하는 일체형 공급망을 구축한다는 의미가 있습니다.",
-      "importanceRationale": "근거: 미국 버지니아주 공장 부지 매입과 함께 총 6억 8900만 달러 규모의 구리소재 및 희토류 영구자석 생산시설 투자 계획을 확정했습니다.",
+      "whyImportant": "원전 신규 건설에 대한 명확한 결정이 미뤄지고 전력 수요 전망에 따른 조건부 비중만 제시됨에 따라, 향후 제12차 전력수급기본계획 수립 과정에서 정부의 정책적 판단 부담이 커졌습니다.",
+      "importanceRationale": "근거: 2040년 전력 수요 750TWh 이상 시 원전 비중 30% 이상 50% 미만 권고 등 구체적 수치와 제12차 전기본 반영이라는 정책적 결정 시점이 포함되어 있습니다.",
       "impactSignals": [
         {
-          "label": "capex",
-          "evidence": "LS전선은 이곳에 6억8900만달러(약 1조원)를 투자해 동선재(Copper Rod)와 희토류 영구자석 생산시설을 마련한다."
+          "label": "policy",
+          "evidence": "공론화위는 17일 정부서울청사에서 10월 2일부터 이달 13일까지 진행한 공론 결과를 공개하고 이를 토대로 한 정책 권고를 정부에 제출했다."
         }
       ],
-      "dedupeKey": "ls전선-공장-구리소재-미국-버지니아-전력망-준비-호황",
-      "clusterKey": "호황/ls전선/버지니아",
+      "dedupeKey": "결론-공론화위-손에-신규건설-없는-여부-원전-정부",
+      "clusterKey": "에너지/공론화위",
       "matchedTo": null,
-      "sourceName": "디일렉",
-      "sourceUrl": "https://www.thelec.kr/news/articleView.html?idxno=66920",
-      "publishedAt": "2026-12-16T05:27:47+00:00",
+      "sourceName": "한국경제",
+      "sourceUrl": "https://www.hankyung.com/article/202612175907Y",
+      "publishedAt": "2026-12-17T02:03:22+00:00",
       "readTimeSec": 10,
       "status": "kept",
-      "importance": 4,
+      "importance": 3,
       "qualityLabel": "ok",
       "qualityReason": "정보성 기사",
       "isBriefing": false
     },
     {
-      "id": "2026-12-16_8",
-      "date": "2026-12-16",
+      "id": "2026-12-18_6",
+      "date": "2026-12-18",
       "category": "기술",
-      "title": "MS '네메시스' 취약점 공격 자동화…악성코드가 자체 표적 탐색 및 침투",
+      "title": "AI 해킹, AI로 막는다…정부 ‘침해 전제’ 개인정보 보호 체계 전환",
       "summary": [
-        "MS 웹 서버 취약점 네메시스를 악용해 스스로 취약한 서버를 탐색·침투하는 웜 형태 악성코드가 포착됐습니다.",
-        "악성코드는 전 세계 108개국을 대상으로 공격을 시도하며 미·영·중 등 34개국을 우선 설정해 IP를 검색합니다.",
-        "이미 웹셸이 설치되거나 인증 키가 탈취된 서버는 보안 패치 적용 후에도 재접근 위험에 노출될 수 있습니다."
+        "정부가 AI 기반 보안 대응 및 침해 전제 대응체계를 담은 종합대책을 발표했습니다.",
+        "내년부터 주요 시설에 AI 취약점 점검을 시범 도입하고 보안 AI 모델을 조기 투입합니다.",
+        "해킹 범죄 법정형을 최대 20년으로 강화하고 원스톱 피해구제 서비스를 추진합니다."
       ],
-      "whyImportant": "공격 과정이 자동화되어 미패치 서버를 중심으로 피해가 급속히 확산할 수 있으며 패치 이후에도 추가 조치가 필요해 침해 대응 부담을 가중시킵니다.",
-      "importanceRationale": "근거: 전 세계 108개 국가를 대상으로 마이크로소프트 취약점 CVE-2026-142748을 악용한 자동화 웜 공격이 공식 포착되었습니다.",
+      "whyImportant": "사이버 위협과 개인정보 유출 급증에 대응해 국가지정 기반시설과 민간의 보안 대응 체계를 선제적·상시적 구조로 전면 전환하는 국가적 정책 기반을 마련했습니다.",
+      "importanceRationale": "근거: 18일 과학기술정보통신부 등 관계부처가 종합대책을 발표하고 내년부터 주요 기반시설 시범 도입 및 해킹 범죄 법정형을 최대 20년으로 올리는 개정을 추진합니다.",
       "impactSignals": [
         {
           "label": "security",
-          "evidence": "'네메시스 오토헌트(NemesIIS Autohunt)'로 명명된 이 악성코드는 공격 대상 탐색부터 취약점 공격, 침투 결과 보고까지 자동화한 것이 특징이다."
+          "evidence": "배경훈 과기정통부 부총리는 “사이버보안은 AI 3대 강국으로 가는 길의 출발점이자 국민 신뢰의 토대”라며, “AI로 공격자보다 먼저 취약점을 찾아 조치하는 선제적인 방어체계를 갖추고, 우리 기술로 AI 보안 주권을 확립해 국민 누구나 안심하고 AI를 누리는 환경을 만들겠다”고 말했다."
         },
         {
           "label": "policy",
-          "evidence": "미국 항공우주국(NASA)과 에너지부, 국립연구소, 국가안보 관련 시설 등 미국 정부 서버 90여대에 웹셸이 설치된 정황도 드러났다."
-        }
-      ],
-      "dedupeKey": "108개국-34개국-공격-네메시스-악성코드-자동화-자체-취약점",
-      "clusterKey": "네메시스/취약점/공격",
-      "matchedTo": null,
-      "sourceName": "디일렉",
-      "sourceUrl": "https://www.thelec.kr/news/articleView.html?idxno=66908",
-      "publishedAt": "2026-12-16T02:25:43+00:00",
-      "readTimeSec": 10,
-      "status": "kept",
-      "importance": 3,
-      "qualityLabel": "ok",
-      "qualityReason": "정보성 기사",
-      "isBriefing": false
-    },
-    {
-      "id": "2026-12-16_9",
-      "date": "2026-12-16",
-      "category": "기술",
-      "title": "엔비디아, 중국 수출 허용 AI 칩 출하 중단…주가 52주 신저가",
-      "summary": [
-        "엔비디아가 미국 수출 통제상 판매가 허용되었던 L20 등 저사양 중국향 AI 칩 4종의 출하를 중단했습니다.",
-        "내년 출시 예정이었던 신제품 RTX 프로 5500의 초기 출하와 랙 단위 시스템 판매 계획도 취소되었습니다.",
-        "중국향 공급 차단으로 실적 타격 우려가 커지면서 엔비디아 주가는 3.6% 하락해 52주 신저가를 기록했습니다."
-      ],
-      "whyImportant": "미국의 지속적인 규제 압박으로 저사양 칩마저 대중국 수출이 막히면서, 글로벌 반도체 공급망과 주요 AI 기업들의 실적 불확실성이 극대화되고 있습니다.",
-      "importanceRationale": "근거: 바이트댄스 등 중국 빅테크의 350억 달러 규모 주문 제품 취소 및 110억 5000만 달러 규모의 매출 타격 우려 등 구체적 금액과 영향이 제시되었습니다.",
-      "impactSignals": [
-        {
-          "label": "market-demand",
-          "evidence": "바이트댄스·알리바바·텐센트 등 중국 빅테크 3사는 이 제품 300만장 이상을 주문했으며, 정가 기준 주문 규모는 350억달러(약 47조3000억원)를 웃돈다."
-        }
-      ],
-      "dedupeKey": "52주-수출-신저-엔비디아-주가-중국-출하-허용",
-      "clusterKey": "미중_실적/엔비디아",
-      "matchedTo": null,
-      "sourceName": "전자신문",
-      "sourceUrl": "https://www.etnews.com/20261216000214",
-      "publishedAt": "2026-12-16T03:58:05+00:00",
-      "readTimeSec": 10,
-      "status": "kept",
-      "importance": 4,
-      "qualityLabel": "ok",
-      "qualityReason": "정보성 기사",
-      "isBriefing": false
-    },
-    {
-      "id": "2026-12-16_10",
-      "date": "2026-12-16",
-      "category": "기술",
-      "title": "엔비디아, 중국 판매 허용된 저사양 AI 반도체도 공급 중단",
-      "summary": [
-        "엔비디아가 미국 수출 통제를 준수하는 L20 등 저사양 AI 반도체 4종의 중국 공급을 중단했습니다.",
-        "300만 개 이상 주문되었던 신제품 RTX 프로 5500의 이달 출하 계획도 전격 취소되었습니다.",
-        "중국 기업 딥시크는 자사 AI 모델 학습에 화웨이 반도체를 함께 활용했다고 처음 공개했습니다."
-      ],
-      "whyImportant": "미국의 우회 반출 압박으로 엔비디아가 허용된 저사양 제품까지 공급을 멈추면서, 중국 AI 기업들의 자국산 반도체 생태계 전환이 촉진될 가능성이 있습니다.",
-      "importanceRationale": "근거: 엔비디아의 저사양 반도체 4종 공급 중단 및 350억 달러 이상 규모의 신제품 출하 취소라는 구체적 기업 결정이 확인되었습니다.",
-      "impactSignals": [
-        {
-          "label": "market-demand",
-          "evidence": "로이터는 지난 10월 바이트댄스와 알리바바, 텐센트 등 중국 주요 기술기업들이 이 제품을 300만개 이상 주문했다고 보도한 바 있다."
-        }
-      ],
-      "dedupeKey": "공급-미국-반도체-엔비디아-저사양-중국-판매-허용",
-      "clusterKey": "미중/ai/엔비디아",
-      "matchedTo": null,
-      "sourceName": "한겨레",
-      "sourceUrl": "https://www.hani.co.kr/arti/international/china/1292315.html",
-      "publishedAt": "2026-12-16T08:03:00+00:00",
-      "readTimeSec": 10,
-      "status": "kept",
-      "importance": 4,
-      "qualityLabel": "ok",
-      "qualityReason": "정보성 기사",
-      "isBriefing": false
-    },
-    {
-      "id": "2026-12-16_11",
-      "date": "2026-12-16",
-      "category": "산업",
-      "title": "트럼프 \"첨단 반도체 중국 수출 통제 매우 어려워\"...판매 허용에 무게",
-      "summary": [
-        "트럼프 미국 대통령이 첨단 AI 반도체의 대중국 수출 통제가 현실적으로 어렵다고 언급했습니다.",
-        "미국이 판매하지 않으면 중국이 화웨이 등을 통해 자체 생산에 나설 것이라고 지적했습니다.",
-        "자신을 자유시장주의자라고 칭하며 첨단 반도체 판매 허용 가능성을 내비쳤습니다."
-      ],
-      "whyImportant": "미국의 대중국 첨단 반도체 수출 통제 기조가 판매 허용 방향으로 재조정될 수 있음을 입법·정책 수장 수준에서 언급한 발언입니다.",
-      "importanceRationale": "근거: 트럼프 미국 대통령의 공식 발언이나, 아직 정책 시행이나 규제 개정이 확정되지 않고 가능성을 언급한 단계이므로 3점입니다.",
-      "impactSignals": [
-        {
-          "label": "earnings",
-          "evidence": "이어 미국이 반도체를 팔지 않으면 중국이 화웨이 등을 통해 자체 생산에 나서 조만간 매우 우수한 반도체를 갖게 될 것이라며, 우회 구매까지 막기는 현실적으로 어렵다고 지적했습니다."
+          "evidence": "AI로 취약점 찾고 모의침투…상시 위험관리 전환 정부는 내년부터 주요정보통신기반시설과 정보보호 관리체계 인증기업, 정부 시스템에 AI 기반 취약점 점검과 모의침투를 시범 도입하고 단계적으로 확대한다."
         },
         {
-          "label": "market-demand",
-          "evidence": "도널드 트럼프 미국 대통령이 미국산 첨단 인공지능 반도체의 대중국 수출 통제가 매우 어렵다며, 사실상 판매 허용 쪽에 무게를 싣는 발언을 내놨습니다."
+          "label": "infra",
+          "evidence": "해킹당해도 대량 유출 막는다…핵심 서비스 복구훈련 침해 사고가 발생하더라도 피해가 대규모 개인정보 유출과 서비스 중단으로 번지지 않도록 대응체계도 강화한다."
         }
       ],
-      "dedupeKey": "매우-반도체-수출-어려워-중국-첨단-통제-트럼프",
-      "clusterKey": "미중/트럼프/첨단/수출",
+      "dedupeKey": "개인정보-막는다-보호-전제-정부-체계-침해-해킹",
+      "clusterKey": "해킹/막는다/침해",
       "matchedTo": null,
-      "sourceName": "YTN",
-      "sourceUrl": "https://science.ytn.co.kr/program/view.php?mcd=0082&key=202612151101299955",
-      "publishedAt": "2026-12-15T02:01:29+00:00",
+      "sourceName": "이데일리",
+      "sourceUrl": "https://www.edaily.co.kr/News/Read?newsId=02263206645679832&mediaCodeNo=257",
+      "publishedAt": "2026-12-18T00:30:03+00:00",
       "readTimeSec": 10,
       "status": "kept",
-      "importance": 3,
+      "importance": 4,
       "qualityLabel": "ok",
       "qualityReason": "정보성 기사",
       "isBriefing": false
     },
     {
-      "id": "2026-12-16_12",
-      "date": "2026-12-16",
-      "category": "기술",
-      "title": "대만 TSMC, 미국 애리조나 이어 텍사스에 공장 건설…30.5조원 투자",
+      "id": "2026-12-18_7",
+      "date": "2026-12-18",
+      "category": "산업",
+      "title": "삼성, 한미회담 맞춰 180조 쏜다…美 파운드리공장 3곳 추가건설",
       "summary": [
-        "TSMC가 226억 달러를 투자해 미국 텍사스주 브래저스 카운티에 신규 공장을 건설할 계획입니다.",
-        "텍사스주는 반도체 혁신기금 등 총 2억 6,000만 달러 이상의 지원금을 제공하며 2,000여 개의 일자리 창출을 기대하고 있습니다.",
-        "TSMC는 미국 고객사들의 요청으로 현지 증설을 검토해 왔으며 테슬라의 프로젝트 참여도 논의 중입니다."
+        "삼성전자가 미국 텍사스주 테일러 팹에 750억 달러를 투자해 파운드리 공장 3곳을 추가 건설합니다.",
+        "기존 및 인근 오스틴 공장 투자를 합쳐 총 1330억 달러를 투입하며 2나노 이하 공정으로 로직 칩과 HBM 베이스다이를 생산할 예정입니다.",
+        "미국 현지 생산 압박 및 TSMC·인텔과의 차세대 파운드리 경쟁에 대응하고 첨단 패키징 시설까지 함께 구축한다는 구상입니다."
       ],
-      "whyImportant": "글로벌 1위 파운드리 기업인 TSMC가 미국 내 생산 거점을 텍사스까지 추가 확장함에 따라 첨단 반도체 공급망의 미국 내 내재화가 가속화될 전망입니다.",
-      "importanceRationale": "근거: TSMC가 미국 텍사스주에 226억 달러(약 30조 5천억 원) 규모의 신규 공장 건설 계획을 확정하여 대규모 capex 투자를 진행합니다.",
+      "whyImportant": "미국 중심의 반도체 공급망 재편과 첨단 패키징·2나노 이하 공정 경쟁 속에서 국내 기업 최대 규모의 현지 투자가 본격화된다는 의미가 있습니다.",
+      "importanceRationale": "근거: 삼성전자가 총 1330억 달러(약 180조 원) 규모의 미국 투자 및 3개 팹 추가 건설 계획을 공식 발표했습니다.",
       "impactSignals": [
         {
           "label": "capex",
-          "evidence": "그레그 애벗 텍사스 주지사는 이날 성명을 통해 TSMC가 투자 규모 226억 달러에 이르는 신규 공장 부지로 텍사스주 남동부 브래저스 카운티를 택했다고 발표했다."
+          "evidence": "삼성전자가 미국 텍사스주 테일러 팹에 750억달러(약 101조원)를 투자해 파운드리 공장 3개를 추가 건설한다."
         }
       ],
-      "dedupeKey": "5조원-tsmc-공장-대만-미국-애리조나-이어-텍사스",
-      "clusterKey": "미대만_설비투자/반도체/애리조나/투자",
+      "dedupeKey": "180조-3곳-맞춰-삼성-쏜다-추가건설-파운드리공장-한미회담",
+      "clusterKey": "한미_투자/반도체/삼성",
       "matchedTo": null,
-      "sourceName": "연합뉴스",
-      "sourceUrl": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1455146",
-      "publishedAt": "2026-12-16T08:18:48+00:00",
+      "sourceName": "매일경제",
+      "sourceUrl": "https://m.mk.co.kr/news/business/12237062",
+      "publishedAt": "2026-12-17T10:16:38+00:00",
       "readTimeSec": 10,
       "status": "kept",
       "importance": 4,
@@ -398,29 +243,29 @@
       "isBriefing": false
     },
     {
-      "id": "2026-12-16_13",
-      "date": "2026-12-16",
+      "id": "2026-12-18_8",
+      "date": "2026-12-18",
       "category": "기술",
-      "title": "NASA·美에너지부 등 80여곳 무더기 AI해킹…\"MS 취약점 악용\"",
+      "title": "SK쉴더스, 올해 침해사고 190건 분석…공급망 보안 강화 강조",
       "summary": [
-        "MS 소프트웨어의 취약점을 악용한 AI 해킹으로 미국 내 80여 개 정부 기관이 공격받았습니다.",
-        "NASA, 에너지부, 오크리지 국립연구소 등이 포함됐으며 메일함 파일과 인증 정보 탈취 정황이 포착됐습니다.",
-        "피해 기관들은 서버 격리와 이메일 계정 초기화 등 긴급 대처 조치에 나섰습니다."
+        "SK쉴더스가 올해 분석한 국내 주요 침해사고 190건 중 공급망 및 위탁업체 침해가 39건으로 가장 많았습니다.",
+        "한 협력업체의 공급망 침해로 30개 이상의 기관이 연쇄 피해를 입은 사례가 확인되었습니다.",
+        "SK쉴더스는 공급망 보안 강화 및 API 접근 통제 등 기업의 5대 보안 대응 과제를 제시했습니다."
       ],
-      "whyImportant": "미국 주요 정부 및 핵 연구 시설까지 AI 기반 보안 취약점 공격 대상이 됨에 따라 국가 안보 및 사이버 보안 대응 체계 강화의 필요성이 급증하고 있습니다.",
-      "importanceRationale": "근거: MS 소프트웨어 취약점으로 80여 개 연방 및 지방 정부 기관이 공격받는 피해를 입었습니다.",
+      "whyImportant": "협력사와 외부 서비스를 통한 공급망 공격 위험이 입증됨에 따라 기업들의 보안 관리 범위 확대가 필요합니다.",
+      "importanceRationale": "근거: 올해 190건의 침해사고 분석 결과를 바탕으로 공급망 침해 사례와 5대 보안 대응 과제를 제시했습니다.",
       "impactSignals": [
         {
           "label": "security",
-          "evidence": "로이터 통신은 14일(현지시간) 마이크로소프트(MS) 소프트웨어의 보안 취약점을 공략한 AI 해킹으로 80여개 연방·주·지방정부 기관이 공격받았다고 보도했다."
+          "evidence": "사고 유형별로는 공급망·위탁업체 침해가 39건으로 확인된 유형 가운데 가장 많았다."
         }
       ],
-      "dedupeKey": "80여곳-ai해킹-nasa-무더기-미국-악용-에너지부-취약점",
-      "clusterKey": "nasa/80여곳/무더기",
+      "dedupeKey": "190건-39건-sk쉴더스-강화-공급망-보안-올해-침해사고",
+      "clusterKey": "sk쉴더스/올해/침해사고",
       "matchedTo": null,
-      "sourceName": "매일경제",
-      "sourceUrl": "https://stock.mk.co.kr/news/view/1217086",
-      "publishedAt": "2026-12-14T19:19:33+00:00",
+      "sourceName": "서울경제",
+      "sourceUrl": "https://www.sentv.co.kr/article/view/sentv202612170196",
+      "publishedAt": "2026-12-17T07:23:19+00:00",
       "readTimeSec": 10,
       "status": "kept",
       "importance": 3,
@@ -429,29 +274,293 @@
       "isBriefing": false
     },
     {
-      "id": "2026-12-16_14",
-      "date": "2026-12-16",
-      "category": "에너지",
-      "title": "호르무즈 해협서 카타르 LNG선 피격…이란 \"유조선 2척 기뢰 접촉\"",
+      "id": "2026-12-18_9",
+      "date": "2026-12-18",
+      "category": "산업",
+      "title": "마이크론, 미국 첫 HBM 첨단 패키징 거점 구축",
       "summary": [
-        "호르무즈 해협을 통과하던 카타르 LNG 운반선과 유조선이 정체불명의 발사체에 피격되었습니다.",
-        "이란은 유조선들이 기뢰에 부딪혔다고 주장했으나 미 중부사령부는 기뢰 제거 완료를 이유로 이를 일축했습니다.",
-        "잇단 피격 위협으로 호르무즈 해협의 상선 통항량은 분쟁 이전 대비 약 80% 급감했습니다."
+        "마이크론이 미국 내 첫 HBM 첨단 패키징 거점을 구축하기로 결정했습니다.",
+        "이번 결정으로 마이크론이 발표한 미국 내 제조 투자 규모는 2천500억 달러에 달합니다.",
+        "모건스탠리는 마이크론이 내년 초 계약 갱신 시 HBM 가격을 100% 인상할 수 있다고 전망했습니다."
       ],
-      "whyImportant": "주요 에너지 수송로인 호르무즈 해협의 안보 위협으로 통항량이 80% 급감하면서 글로벌 에너지 공급망에 직접적인 차질을 줄 수 있습니다.",
-      "importanceRationale": "근거: 피격 위협으로 인해 호르무즈 해협 상선 통항량이 분쟁 이전 대비 약 80% 급감했다는 명확한 수치가 제시되어 있습니다.",
+      "whyImportant": "마이크론의 미국 내 HBM 첨단 패키징 거점 구축과 가격 인상 가능성은 글로벌 반도체 공급망 재편 및 글로벌 HBM 시장 가격 협상에 주요 변수로 작용합니다.",
+      "importanceRationale": "근거: 마이크론의 미국 내 제조 투자 규모가 2천500억 달러에 달하고 내년 초 HBM 가격 100% 인상 가능성이 제기되었습니다.",
+      "impactSignals": [
+        {
+          "label": "policy",
+          "evidence": "그러면서 중독성 있는 기능들을 빼고, 미성년자의 야간 이용을 차단하는 등의 조치를 취하지 않으면 과징금을 추가로 물릴 수 있다고도 경고했는데, 틱톡 측은 당국의 우려를 해소하기 위해 유의미한 제안을 내놨지만, 이를 무시하고 객관적 증거 대신 정치적 이유로 결정했다며 항소하겠다고 밝혔습니다."
+        },
+        {
+          "label": "capex",
+          "evidence": "그도 그럴수밖에 없는게, 최근 투자라운드에선 이미 한차례 줄인 목표액 마저 채우지 못한데다, 신용한도를 늘리기 위해 은행들과도 컨택했지만, 은행들마저 난색을 보이고 있는데요."
+        },
+        {
+          "label": "market-demand",
+          "evidence": "지금까지는 유형별, 혹은 차량 구성 요소별로 중국산 차량 관련 판매를 금지해왔다면, 이제는 중국계 자본이 들어간 자동차 전체에 대해 빗장을 걸어 잠그게 되는 겁니다."
+        }
+      ],
+      "dedupeKey": "2천500억-hbm-거점-구축-마이크론-미국-첨단-패키징",
+      "clusterKey": "투자/반도체/마이크론",
+      "matchedTo": null,
+      "sourceName": "SBS",
+      "sourceUrl": "https://biz.sbs.co.kr/article/20000353587",
+      "publishedAt": "2026-12-17T21:00:00+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 4,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_10",
+      "date": "2026-12-18",
+      "category": "산업",
+      "title": "마이크론, 뉴욕 HBM 패키징 시설에 250억 달러 투자… 미국 내 공급망 강화",
+      "summary": [
+        "마이크론이 뉴욕주 마시에 미국 최초의 HBM 첨단 패키징 생산시설 구축을 위해 250억 달러를 투자합니다.",
+        "해당 시설은 2031년 가동을 목표로 하며 뉴욕주 정부로부터 12억 달러의 세액공제 혜택을 받습니다.",
+        "또한 울프스피드 시설 임대 및 지분 인수를 통해 탄화규소 기반 첨단 패키징 열 관리 소재를 공동 개발합니다."
+      ],
+      "whyImportant": "AI 산업 확대로 HBM 수요가 급증하는 가운데, 미국 내 첨단 반도체 패키징 생산 역량을 직접 확보하여 글로벌 반도체 공급망 개편에 기여합니다.",
+      "importanceRationale": "근거: 마이크론이 뉴욕주 HBM 패키징 시설에 250억 달러 투자를 결정하고 2031년 가동 목표를 명시했습니다.",
+      "impactSignals": [
+        {
+          "label": "capex",
+          "evidence": "미국 메모리업체 마이크론이 뉴욕주에 반도체 패키징 시설을 건설하기 위해 250억달러(33조6000억원)를 투자한다."
+        }
+      ],
+      "dedupeKey": "250억-hbm-뉴욕-달러-마이크론-미국-시설-패키징",
+      "clusterKey": "투자/반도체/마이크론/인수합병",
+      "matchedTo": null,
+      "sourceName": "블로터",
+      "sourceUrl": "https://www.bloter.net/news/articleView.html?idxno=681750",
+      "publishedAt": "2026-12-17T16:43:16+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 4,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_11",
+      "date": "2026-12-18",
+      "category": "기술",
+      "title": "PoC 공개 3일 뒤 포티웹 치명적 취약점 공격 개시",
+      "summary": [
+        "포티넷 포티웹의 치명적 취약점(CVE-2026-142383) 패치 이후 실제 공격이 포착되었습니다.",
+        "공격자들은 인증을 우회해 백도어 계정을 생성하고 장비 설정과 개인키를 탈취했습니다.",
+        "패치를 완료해도 기존 생성된 백도어 계정은 남으므로 점검과 인증서 교체가 필요합니다."
+      ],
+      "whyImportant": "패치 적용 후에도 백도어 계정을 통해 지속적인 침투가 가능하므로 추가적인 계정 점검 및 인증서 교체 등 즉각적인 대응 조치가 요구됩니다.",
+      "importanceRationale": "근거: CVSS 9.8 등급의 치명적 취약점 CVE-2026-142383을 악용한 실제 공격이 포착되었으며 최소 5곳 이상의 공격자가 가담한 사실이 확인되었습니다.",
       "impactSignals": [
         {
           "label": "security",
-          "evidence": "이란은 허가 없이 해협을 통과하는 선박의 안전을 보장할 수 없다고 경고해 왔으며, 지난 13∼14일에도 여러 척의 유조선이 기뢰에 접촉해 화재가 발생했다고 주장했다."
+          "evidence": "포티넷이 '포티웹(FortiWeb)' 관리 인터페이스 내 치명적 취약점(CVE-2026-142383)에 대한 보안 권고를 발표한지 6일 만에 실제 공격 사례가 속속 나오고 있다."
         }
       ],
-      "dedupeKey": "2척-lng선-유조선-이란-카타르-피격-해협서-호르무즈",
-      "clusterKey": "호르무즈/해협서/카타르",
+      "dedupeKey": "cve-poc-공격-공격자들-취약점-치명적-포티넷-포티웹",
+      "clusterKey": "poc/공개/포티웹",
       "matchedTo": null,
-      "sourceName": "연합뉴스",
-      "sourceUrl": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1454611",
-      "publishedAt": "2026-12-15T09:25:13+00:00",
+      "sourceName": "디일렉",
+      "sourceUrl": "https://www.thelec.kr/news/articleView.html?idxno=66975",
+      "publishedAt": "2026-12-17T03:58:25+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 3,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_12",
+      "date": "2026-12-18",
+      "category": "기술",
+      "title": "티오리, 24년간 숨어 있던 오라클 DB 취약점 발견",
+      "summary": [
+        "티오리가 오라클 DB에서 인증 없이 원격 코드를 실행할 수 있는 고위험 취약점을 발견했습니다.",
+        "해당 결함은 2002년 버전부터 최신 버전까지 영향을 미치며 CVSS 점수 9.8점을 기록했습니다.",
+        "오라클은 티오리의 제보를 바탕으로 대응 보안 패치를 배포했습니다."
+      ],
+      "whyImportant": "수십 년간 사용된 오라클 DB의 치명적 결함과 패치 배포 소식은 기업 데이터베이스 관리자의 즉각적인 보안 조치를 요구합니다.",
+      "importanceRationale": "근거: CVSS 9.8점의 심각한 취약점이 2002년 버전부터 최신 버전까지 영향을 미치며 오라클의 보안 패치가 배포되었습니다.",
+      "impactSignals": [
+        {
+          "label": "security",
+          "evidence": "연구팀은 이 오류를 악용하면 공격자가 별도 로그인 없이 오라클 DB의 기본 접속 포트(TCP/1521)를 통해 서버에 침투하고, 운영체제 명령까지 원격으로 실행할 수 있단 사실을 입증했다."
+        }
+      ],
+      "dedupeKey": "24년간-8점-발견-숨어-오라클-있던-취약점-티오리",
+      "clusterKey": "티오리/24년간/숨어",
+      "matchedTo": null,
+      "sourceName": "디일렉",
+      "sourceUrl": "https://www.thelec.kr/news/articleView.html?idxno=66946",
+      "publishedAt": "2026-12-16T23:54:57+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 3,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_13",
+      "date": "2026-12-18",
+      "category": "기술",
+      "title": "제프리스 의원, 인공지능 규제를 위한 민주당의 구상을 담은 'AI 권리장전' 발표",
+      "summary": [
+        "미국 하원 민주당은 AI 안전과 데이터센터 규제 등을 포함한 10대 과제의 AI 권리장전을 발표했습니다.",
+        "해당 프레임워크는 민간의 자율 규제를 배제하고 사전 검토와 독립적 감사 도입을 촉구합니다.",
+        "제프리스 의원은 차기 회기 초에 AI 권리장전 결의안에 대한 하원 표결을 추진할 예정입니다."
+      ],
+      "whyImportant": "미국 하원 민주당이 차기 회기에서 추진할 사전 검토 및 데이터센터 규제 등 구체적인 AI 법안의 방향성을 제시했다는 점에서 의미가 있습니다.",
+      "importanceRationale": "근거: 차기 120대 미국 회기 초 표결 예정이라는 명확한 시점과 하원 민주당 단위의 정책 프레임워크라는 범위가 명시되어 있습니다.",
+      "impactSignals": [
+        {
+          "label": "policy",
+          "evidence": "Jeffries said in a statement that the House will vote on an AI \"bill of rights\" resolution early in the 120th Congress."
+        }
+      ],
+      "dedupeKey": "구상-권리장전-규제-민주당-위한-의원-인공지능-제프리스",
+      "clusterKey": "정책/제프리스",
+      "matchedTo": null,
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
+      "publishedAt": "2026-12-16T17:30:02+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 3,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_14",
+      "date": "2026-12-18",
+      "category": "금융",
+      "title": "광양경자청 내년 예산 587억원…반도체 소부장 투자유치 전략 주문",
+      "summary": [
+        "광양만권경제자유구역청의 내년 예산이 587억 원으로 확정됐습니다.",
+        "투자설명회와 산단 중소기업 지원 등 주요 사업 예산이 늘었습니다.",
+        "반도체 소부장 산업과 연계한 투자유치 전략 구체화도 주문됐습니다."
+      ],
+      "whyImportant": "지자체의 예산 확정을 통해 지역 산업단지의 반도체 소부장 투자유치 및 신규 사업 추진 기반이 마련되었습니다.",
+      "importanceRationale": "근거: 내년도 예산 587억 4200만 원 확정이라는 구체적 금액과 시점이 명시되어 있습니다.",
+      "impactSignals": [
+        {
+          "label": "market-demand",
+          "evidence": "광양경자청 내년 예산 587억원…반도체 소부장 투자유치 전략 주문 전국 입력 2026-12-17 14:07:35 수정 2026-12-17 14:07:35 나윤상 기자 0개 전년보다 83억원 증액…투자설명회·중소기업 지원 확대 김정희 의장, 개발 지연 사업 추진 방안과 투자유치 전략 강조 [서울경제TV 전남광주=나윤상 기자] 광양만권경제자유구역청의 내년도 예산이 전년보다 83억 원 늘어난 587억 원으로 확정됐다."
+        }
+      ],
+      "dedupeKey": "587억원-광양경자청-내년-반도체-소부장-예산-전략-투자유치",
+      "clusterKey": "투자/광양경자청",
+      "matchedTo": null,
+      "sourceName": "서울경제",
+      "sourceUrl": "https://www.sentv.co.kr/article/view/sentv202612170139",
+      "publishedAt": "2026-12-17T05:07:35+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 3,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_15",
+      "date": "2026-12-18",
+      "category": "에너지",
+      "title": "\"원전 늘리거나 유지\" 80% … 힘 실리는 원전 신규건설",
+      "summary": [
+        "원전공론화위원회는 2040년 전력 수요가 750TWh 이상일 경우 원전 발전 비중을 30% 이상 50% 미만으로 설정하도록 정부에 권고했습니다.",
+        "시민참여단의 81.5%가 2040년 전력 수요를 750TWh 이상으로 예상했으며, 85.4%는 원전 비중을 30% 이상으로 잡아야 한다고 답했습니다.",
+        "다만 공론화위 설문에서는 신규 원전 건설 여부나 기수를 직접 묻지 않아 최종 결정은 정부의 몫으로 남았습니다."
+      ],
+      "whyImportant": "AI 및 반도체 산업 성장에 따른 전력 수요 급증에 대비해 국가 장기 전력수급기본계획상의 원자력 발전 비중 정책 방향을 제시하기 때문에 중요합니다.",
+      "importanceRationale": "근거: 원전공론화위원회가 2040년 전력 수요 750TWh 이상 시 원전 비중 30~50% 설정을 권고하고 시민참여단 조사 결과를 정부에 전달했다고 명시되어 있습니다.",
+      "impactSignals": [
+        {
+          "label": "policy",
+          "evidence": "원전공론화위원회가 2040년 전력 수요가 750TWh 이상으로 전망되면 원전 발전 비중을 30% 이상~50% 미만으로 잡으라고 정부에 권고했다."
+        }
+      ],
+      "dedupeKey": "750twh-늘리거나-설정하도록-신규건설-실리-원전-원전공론화위원회-정부",
+      "clusterKey": "에너지/늘리거나",
+      "matchedTo": null,
+      "sourceName": "매일경제",
+      "sourceUrl": "https://m.mk.co.kr/news/business/12237025",
+      "publishedAt": "2026-12-17T08:40:36+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 3,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_16",
+      "date": "2026-12-18",
+      "category": "경제",
+      "title": "청년 고용 돌파구는…“제조업과 결합한 서비스 수출 모델 개발을”",
+      "summary": [
+        "전문가들은 제조업과 연계한 서비스 수출 모델 개발을 제안했습니다.",
+        "선박 MRO나 한류 연계 서비스 등 해외 진출을 통한 고용 창출이 제시되었습니다.",
+        "부처별 서비스 정책 조정을 위한 서비스산업발전기본법 제정 필요성이 제기되었습니다."
+      ],
+      "whyImportant": "내수 한계를 극복하고 청년 고용을 늘리기 위해 제조업 연계 서비스 수출과 관련 법안 제정 등 구조적 대응 방안이 논의되고 있습니다.",
+      "importanceRationale": "근거: 박근혜 정부 때부터 추진되어 최근 보건 의료 영역이 제외된 서비스산업발전기본법 제정 논의 등 정책 및 서비스 산업 전반의 대응 방향을 다루고 있습니다.",
+      "impactSignals": [
+        {
+          "label": "market-demand",
+          "evidence": "석병훈 이화여대 교수(경제학)는 “예를 들어 미국에 ‘마스가(MASGA) 프로젝트’ 협력을 본격화할 때 배만 만들어 팔게 아니라, 선박을 유지·보수·정비(MRO)하는 서비스까지 한꺼번에 수출하는 모델을 생각할 수 있다”며 “첨단 제조업에 ‘끼워팔기’가 가능한 것들을 찾아야 한다”고 말했다."
+        },
+        {
+          "label": "policy",
+          "evidence": "고대영 연구위원은 “제조업 근간의 경제였기 때문에 민간의 역량뿐만 아니라, 정부의 연구개발 예산 등도 그쪽으로 쏠려 있었다”며 “서발법 제정은 서비스업 생산성 제고로 국가 역량을 투입하는 계기가 될 수 있을 것”이라고 말했다."
+        }
+      ],
+      "dedupeKey": "결합-고용-돌파구-모델-서비스-수출-제조업-청년",
+      "clusterKey": "정책/청년",
+      "matchedTo": null,
+      "sourceName": "한겨레",
+      "sourceUrl": "https://www.hani.co.kr/arti/economy/economy_general/1292556.html",
+      "publishedAt": "2026-12-17T20:00:00+00:00",
+      "readTimeSec": 10,
+      "status": "kept",
+      "importance": 3,
+      "qualityLabel": "ok",
+      "qualityReason": "정보성 기사",
+      "isBriefing": false
+    },
+    {
+      "id": "2026-12-18_17",
+      "date": "2026-12-18",
+      "category": "국제",
+      "title": "중국 상무부, 미중 무역 휴전 합의 추가 연장 공식 발표",
+      "summary": [
+        "중국 상무부는 쿠알라룸푸르 합의에 따른 미중 무역 휴전을 추가로 연장해 이행하겠다고 공식 발표했습니다.",
+        "이번 발표는 도널드 트럼프 미국 대통령이 연장 방침을 밝힌 지 일주일 만에 나온 조치입니다.",
+        "연장 대상인 기존 합의는 추가 관세와 일부 수출 통제 조치를 상호 유예하는 내용을 담고 있습니다."
+      ],
+      "whyImportant": "세계 양대 경제국인 미국과 중국이 무역 휴전을 연장함으로써 글로벌 교역 및 공급망의 급격한 불확실성을 완화하는 효과가 있습니다.",
+      "importanceRationale": "근거: 2026년 12월 17일 중국 상무부가 내년 1월 10일 만료 예정인 쿠알라룸푸르 무역 휴전 합의의 연장을 공식 발표했습니다.",
+      "impactSignals": [
+        {
+          "label": "policy",
+          "evidence": "다만, 구체적인 연장 기간이나 펜타닐, 희토류, 첨단 산업 등 핵심 쟁점에 대한 근본적인 입장 차이가 완전히 해소된 것은 아니기 때문에 향후 이어질 실무 협상 과정을 지속적으로 지켜봐야 해요 👀."
+        },
+        {
+          "label": "earnings",
+          "evidence": "이번 조치는 과거 수차례의 고율 관세 부과와 보복 조치라는 극한의 치킨게임을 거치며 쌓인 양국의 피로감과 경제적 타격을 방지하기 위한 현실적인 선택으로 풀이돼요 📉."
+        }
+      ],
+      "dedupeKey": "공식-무역-미국-미중-상무부-연장-중국-휴전",
+      "clusterKey": "미중_관세/상무부",
+      "matchedTo": null,
+      "sourceName": "매일경제",
+      "sourceUrl": "https://m.mk.co.kr/news/world/12236770",
+      "publishedAt": "2026-12-17T07:24:00+00:00",
       "readTimeSec": 10,
       "status": "kept",
       "importance": 4,
